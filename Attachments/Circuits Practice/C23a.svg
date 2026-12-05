@@ -20,14 +20,8 @@
     <text x="327" y="100" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">C</text>
     <line x1="88" y1="142" x2="303" y2="142"/>
     <g transform="translate(78 142)"><line x1="1" y1="0" x2="19" y2="0"/><line x1="4" y1="4" x2="16" y2="4"/><line x1="7" y1="8" x2="13" y2="8"/></g>
-    <circle cx="197" cy="48" r="3.4" fill="#20374c"/>
-    <line x1="197" y1="48" x2="197" y2="84"/>
-    <circle cx="197" cy="84" r="3.5" fill="#f8fafc" stroke="#20374c"/>
-    <text x="197" y="101" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+</text>
-    <circle cx="303" cy="48" r="3.4" fill="#20374c"/>
-    <line x1="303" y1="48" x2="303" y2="84"/>
-    <circle cx="303" cy="84" r="3.5" fill="#f8fafc" stroke="#20374c"/>
-    <text x="303" y="101" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">−</text>
-    <text x="250" y="95" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Vₗ</text>
+    <text x="207" y="75" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+</text>
+    <text x="250" y="75" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Vₗ</text>
+    <text x="293" y="75" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">−</text>
   </g>
 </svg>

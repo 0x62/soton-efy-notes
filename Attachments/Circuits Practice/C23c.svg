@@ -23,6 +23,6 @@
     <circle cx="147" cy="123" r="3.4" fill="#20374c"/>
     <circle cx="229" cy="48" r="3.4" fill="#20374c"/>
     <circle cx="229" cy="123" r="3.4" fill="#20374c"/>
-    <g transform="translate(61 123)"><line x1="1" y1="0" x2="19" y2="0"/><line x1="4" y1="4" x2="16" y2="4"/><line x1="7" y1="8" x2="13" y2="8"/></g>
+    <g transform="translate(137 123)"><line x1="1" y1="0" x2="19" y2="0"/><line x1="4" y1="4" x2="16" y2="4"/><line x1="7" y1="8" x2="13" y2="8"/></g>
   </g>
 </svg>

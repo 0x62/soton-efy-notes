@@ -73,15 +73,10 @@ const rlc = (d, labels, output = false) => {
   line(left, bottom, right, bottom);
   ground(left, bottom);
   if (output) {
-    for (const [x, label] of [[middle, '+'], [right, '−']]) {
-      // The inductor lies between the two high-side nodes. Mark V_L from
-      // its current-entry node (left) to its current-exit node (right).
-      node(x, y);
-      line(x, y, x, y + 36);
-      port(x, y + 36);
-      note(label, x, y + 53);
-    }
-    note('Vₗ', (middle + right) / 2, y + 47);
+    // Voltage reference across the inductor, not a second circuit branch.
+    note('+', middle + 10, y + 27);
+    note('Vₗ', (middle + right) / 2, y + 27);
+    note('−', right - 10, y + 27);
   }
 };
 
@@ -427,7 +422,7 @@ add('C23c', 'Looking into the same circuit after shorting both sources, three im
   part('R', 229, y, 229, b, '4 Ω', { x: 248 });
   part('C', 316, y, 316, b, '−j4 Ω', { x: 334 });
   for (const x of [147,229]) { node(x, y); node(x, b); }
-  ground(71, b);
+  ground(147, b);
 });
 
 add('C24a', 'Input current enters the positive terminal of the parallel resistor-capacitor load', 408, 162, (d) => {
