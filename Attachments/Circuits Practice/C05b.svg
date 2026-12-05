@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 166" width="415" height="166" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Source-free position: the same resistor and inductor form a closed loop</title>
+  <rect width="415" height="166" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="86" y1="43" x2="127" y2="43"/>
+    <line x1="167" y1="43" x2="208" y2="43"/>
+    <g transform="translate(127 43) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="147" y="27" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">4 Ω</text>
+    <line x1="208" y1="43" x2="239" y2="43"/>
+    <line x1="299" y1="43" x2="330" y2="43"/>
+    <g transform="translate(239 43) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="269" y="27" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">0.2 H</text>
+    <line x1="86" y1="43" x2="86" y2="116"/>
+    <line x1="330" y1="43" x2="330" y2="116"/>
+    <line x1="330" y1="116" x2="86" y2="116"/>
+    <line x1="116" y1="83" x2="174" y2="83" stroke="#18527a"/>
+    <polyline points="168.735,80.123 174,83 168.735,85.877" stroke="#18527a"/>
+    <text x="145" y="75" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">i(t)</text>
+    <text x="207" y="144" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Source-free position · i(0⁻) = 1 A</text>
+  </g>
+</svg>

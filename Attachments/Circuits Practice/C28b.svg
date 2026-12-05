@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 429 190" width="429" height="190" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Current reference direction in the initially energised inductor when connected to the new Thévenin source</title>
+  <rect width="429" height="190" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="86" y1="58" x2="127" y2="58"/>
+    <line x1="167" y1="58" x2="208" y2="58"/>
+    <g transform="translate(127 58) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="147" y="42" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">20 Ω</text>
+    <line x1="208" y1="58" x2="239" y2="58"/>
+    <line x1="299" y1="58" x2="330" y2="58"/>
+    <g transform="translate(239 58) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="269" y="42" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">10 mH</text>
+    <line x1="86" y1="58" x2="86" y2="77"/>
+    <line x1="86" y1="117" x2="86" y2="136"/>
+    <g transform="translate(86 77) rotate(0) translate(-20 0)"><line x1="20" y1="0" x2="20" y2="4.800000000000001"/><line x1="20" y1="35.2" x2="20" y2="40"/><circle cx="20" cy="20" r="15.2" fill="none"/><line x1="15.440000000000001" y1="13.92" x2="24.56" y2="13.92"/><line x1="20" y1="9.36" x2="20" y2="18.48"/><line x1="15.440000000000001" y1="26.08" x2="24.56" y2="26.08"/></g>
+    <text x="64" y="102" text-anchor="end" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">8 V</text>
+    <line x1="330" y1="58" x2="330" y2="136"/>
+    <line x1="330" y1="136" x2="86" y2="136"/>
+    <line x1="114" y1="98" x2="174" y2="98" stroke="#18527a"/>
+    <polyline points="168.735,95.123 174,98 168.735,100.877" stroke="#18527a"/>
+    <text x="144" y="90" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">iₗ(t)</text>
+    <text x="214" y="163" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Circuit for t &gt; 0 · iₗ(0⁻) = 0.10 A</text>
+    <text x="240" y="83" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+</text>
+    <text x="304" y="83" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">−</text>
+    <text x="271" y="83" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">vₗ</text>
+  </g>
+</svg>

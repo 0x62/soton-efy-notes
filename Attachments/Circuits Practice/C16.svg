@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 243" width="440" height="243" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Balanced star source and star load with the three phase lines and the connected neutral shown explicitly</title>
+  <rect width="440" height="243" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="166" y1="48" x2="126" y2="48"/>
+    <line x1="86" y1="48" x2="46" y2="48"/>
+    <g transform="translate(126 48) rotate(90) translate(-20 0)"><line x1="20" y1="0" x2="20" y2="4.800000000000001"/><line x1="20" y1="35.2" x2="20" y2="40"/><circle cx="20" cy="20" r="15.2" fill="none"/><path d="M10.88,20 C15.440000000000001,13.92 24.56,26.08 29.119999999999997,20" fill="none"/></g>
+    <text x="103" y="27" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">VAN</text>
+    <line x1="166" y1="48" x2="265" y2="48"/>
+    <text x="212" y="37" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">A</text>
+    <rect x="265" y="35" width="111" height="26" rx="4" fill="#edf3fa"/>
+    <text x="320.5" y="53" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">20 + j15 Ω</text>
+    <line x1="376" y1="48" x2="394" y2="48"/>
+    <line x1="166" y1="102" x2="126" y2="102"/>
+    <line x1="86" y1="102" x2="46" y2="102"/>
+    <g transform="translate(126 102) rotate(90) translate(-20 0)"><line x1="20" y1="0" x2="20" y2="4.800000000000001"/><line x1="20" y1="35.2" x2="20" y2="40"/><circle cx="20" cy="20" r="15.2" fill="none"/><path d="M10.88,20 C15.440000000000001,13.92 24.56,26.08 29.119999999999997,20" fill="none"/></g>
+    <text x="103" y="81" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">VBN</text>
+    <line x1="166" y1="102" x2="265" y2="102"/>
+    <text x="212" y="91" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">B</text>
+    <rect x="265" y="89" width="111" height="26" rx="4" fill="#edf3fa"/>
+    <text x="320.5" y="107" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">20 + j15 Ω</text>
+    <line x1="376" y1="102" x2="394" y2="102"/>
+    <circle cx="46" cy="102" r="3.4" fill="#20374c"/>
+    <circle cx="394" cy="102" r="3.4" fill="#20374c"/>
+    <line x1="166" y1="156" x2="126" y2="156"/>
+    <line x1="86" y1="156" x2="46" y2="156"/>
+    <g transform="translate(126 156) rotate(90) translate(-20 0)"><line x1="20" y1="0" x2="20" y2="4.800000000000001"/><line x1="20" y1="35.2" x2="20" y2="40"/><circle cx="20" cy="20" r="15.2" fill="none"/><path d="M10.88,20 C15.440000000000001,13.92 24.56,26.08 29.119999999999997,20" fill="none"/></g>
+    <text x="103" y="135" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">VCN</text>
+    <line x1="166" y1="156" x2="265" y2="156"/>
+    <text x="212" y="145" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">C</text>
+    <rect x="265" y="143" width="111" height="26" rx="4" fill="#edf3fa"/>
+    <text x="320.5" y="161" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">20 + j15 Ω</text>
+    <line x1="376" y1="156" x2="394" y2="156"/>
+    <circle cx="46" cy="156" r="3.4" fill="#20374c"/>
+    <circle cx="394" cy="156" r="3.4" fill="#20374c"/>
+    <line x1="46" y1="48" x2="46" y2="204"/>
+    <line x1="394" y1="48" x2="394" y2="204"/>
+    <line x1="46" y1="204" x2="394" y2="204"/>
+    <text x="46" y="228" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">N</text>
+    <text x="394" y="228" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">n</text>
+    <text x="219" y="223" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Neutral conductor</text>
+  </g>
+</svg>

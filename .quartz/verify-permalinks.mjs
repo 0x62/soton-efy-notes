@@ -70,13 +70,29 @@ for (const [code, [prefix, count]] of Object.entries(expectedPractice)) {
   }
   assert.equal(questions.length, count, 'Incorrect question count: ' + code);
   assert.equal(new Set(questions.map(match => match[1])).size, count, 'Duplicate IDs: ' + code);
+  const schematicAssets = new Set();
   for (let i = 0; i < questions.length; i++) {
     const section = practice.slice(questions[i].index, questions[i + 1]?.index ?? practice.length);
     assert.equal((section.match(/class="callout answer is-collapsible is-collapsed"/g) ?? []).length,
       1, `Expected one collapsed answer for ${questions[i][1]}`);
     assert(/class="callout-content">[\s\S]*?<\/(?:p|pre|table|div)>/.test(section),
       `Missing answer content: ${questions[i][1]}`);
+    if (code === 'elec1311') {
+      const id = questions[i][1].slice(1).padStart(2, '0');
+      const prompt = section.split('class="callout answer is-collapsible is-collapsed"')[0];
+      const assets = [...prompt.matchAll(/<img\b[^>]*\bsrc="[^"]*\/Circuits-Practice\/(C\d{2}[a-z]?\.svg)"/g)];
+      assert(assets.length >= 1, 'Missing schematic for ' + questions[i][1]);
+      for (const asset of assets) {
+        assert(asset[1].startsWith('C' + id), 'Schematic assigned to wrong question: ' + asset[1]);
+        assert(!schematicAssets.has(asset[1]), 'Duplicate schematic: ' + asset[1]);
+        schematicAssets.add(asset[1]);
+        await access(resolve(out, 'Attachments/Circuits-Practice', asset[1]));
+      }
+      assert(!/<(?:iframe|canvas)\b|\bdata-notes-embed=/.test(section),
+        'Circuits practice figures must be static');
+    }
   }
+  if (code === 'elec1311') assert.equal(schematicAssets.size, 42, 'Incomplete Circuits schematic bank');
   assert(!practice.includes('class="katex-error"'), `Unrendered equation: ${code}`);
   if (code === 'elec1310' || code === 'elec1311') {
     assert(revision.includes(`href="./revision/${code}/formula-book"`), `Missing formula book: ${code}`);

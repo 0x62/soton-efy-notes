@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 225" width="417" height="225" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Three 40 ohm resistors connected in a delta with line current entering A and branch current from A to B</title>
+  <rect width="417" height="225" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="208" y1="61" x2="162.421" y2="101.682"/>
+    <line x1="132.579" y1="128.318" x2="87" y2="169"/>
+    <g transform="translate(162.421 101.682) rotate(138.249) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="116" y="102" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">40 Ω</text>
+    <line x1="87" y1="169" x2="187" y2="169"/>
+    <line x1="227" y1="169" x2="327" y2="169"/>
+    <g transform="translate(187 169) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="208" y="193" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">40 Ω</text>
+    <line x1="327" y1="169" x2="282.31" y2="128.441"/>
+    <line x1="252.69" y1="101.559" x2="208" y2="61"/>
+    <g transform="translate(282.31 128.441) rotate(-137.774) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="299" y="102" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">40 Ω</text>
+    <line x1="208" y1="21" x2="208" y2="61"/>
+    <circle cx="208" cy="21" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="45" y1="169" x2="87" y2="169"/>
+    <circle cx="45" cy="169" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="327" y1="169" x2="370" y2="169"/>
+    <circle cx="370" cy="169" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <circle cx="208" cy="61" r="3.4" fill="#20374c"/>
+    <circle cx="87" cy="169" r="3.4" fill="#20374c"/>
+    <circle cx="327" cy="169" r="3.4" fill="#20374c"/>
+    <text x="227" y="48" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">A</text>
+    <text x="69" y="193" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">B</text>
+    <text x="350" y="193" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">C</text>
+    <line x1="208" y1="29" x2="208" y2="51" stroke="#18527a"/>
+    <polyline points="210.877,45.735 208,51 205.123,45.735" stroke="#18527a"/>
+    <text x="208" y="32" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif"></text>
+    <text x="185" y="45" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Iᴬ</text>
+    <line x1="185" y1="128" x2="151" y2="155" stroke="#18527a"/>
+    <polyline points="156.912,153.978 151,155 153.335,149.473" stroke="#18527a"/>
+    <text x="185" y="149" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Iᴬᴮ</text>
+  </g>
+</svg>
