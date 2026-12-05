@@ -13,6 +13,8 @@ Use RMS phasor magnitudes and a cosine reference unless stated otherwise.
 
 A node $v$ connects to a stiff $+12\,\mathrm V$ rail through $2\,\Omega$, to a stiff $+6\,\mathrm V$ rail through $3\,\Omega$, and to ground through $6\,\Omega$. Find $v$ by KCL and superposition. Find each branch current and verify power balance.
 
+> [!figure] ![[C01.svg|C1 schematic: Node v driven by the 12 V and 6 V rails through separate resistors, with a third resistor to ground]]
+
 > [!answer]- Answer
 >
 > Take all resistor currents away from the node. KCL gives $(v-12)/2+(v-6)/3+v/6=0$; multiplying by six gives $6v-48=0$, hence $v=8\,\mathrm V$. Separately, an inactive ideal voltage source is a short: a $12$ V-only contribution is $(12/2)/(1/2+1/3+1/6)=6$ V, and a $6$ V-only contribution is $2$ V, so they add to $8$ V. An independent current source, by contrast, is opened when set to zero.
@@ -22,6 +24,8 @@ A node $v$ connects to a stiff $+12\,\mathrm V$ rail through $2\,\Omega$, to a s
 ## C2. Mesh equations
 
 Two clockwise mesh currents $i_1,i_2$ share a $2\,\Omega$ resistor. The left mesh has an additional $4\,\Omega$ and a $10\,\mathrm V$ source giving a rise clockwise. The right mesh has an additional $6\,\Omega$ and a $4\,\mathrm V$ source giving a fall clockwise. Solve both currents, the shared current in the left-mesh direction, and its power.
+
+> [!figure] ![[C02.svg|C2 schematic: Two loops sharing the central 2 ohm resistor, both reference mesh currents clockwise]]
 
 > [!answer]- Answer
 >
@@ -37,6 +41,8 @@ Two clockwise mesh currents $i_1,i_2$ share a $2\,\Omega$ resistor. The left mes
 
 A $12\,\mathrm V$ ideal source feeds node A through $4\,\Omega$; $8\,\Omega$ connects A to ground. The load port is A-ground. Find Thévenin and Norton equivalents; connect $R_L=4\,\Omega$ and find its voltage and power.
 
+> [!figure] ![[C03.svg|C3 schematic: 12 V source, 4 and 8 ohm resistors, and optional 4 ohm load across the A-to-ground port]]
+
 > [!answer]- Answer
 >
 > With the port open but its internal $8\,\Omega$ resistor still present, $V_{\rm th}=12(8)/(4+8)=8$ V. With the voltage source replaced by a short, $R_{\rm th}=4\parallel8=8/3\,\Omega$. The Norton source sends $I_N=V_{\rm th}/R_{\rm th}=3$ A towards A, in parallel with $8/3\,\Omega$. Reconnect the load: $v_L=8(4)/(8/3+4)=4.8$ V and $P_L=(4.8)^2/4=5.76$ W.
@@ -44,6 +50,8 @@ A $12\,\mathrm V$ ideal source feeds node A through $4\,\Omega$; $8\,\Omega$ con
 ## C4. RC with a precharged capacitor
 
 At $t=0$ a capacitor $C=100\,\mu\mathrm F$ initially at $1\,\mathrm V$ connects to a node fed by a $12\,\mathrm V$ rail through $6\,\mathrm{k}\Omega$ and grounded through $3\,\mathrm{k}\Omega$. Derive $v_C(t)$, initial capacitor current entering the positive terminal, and time to reach $3\,\mathrm V$.
+
+> [!figure] ![[C04.svg|C4 schematic: Precharged capacitor switched onto a 12 volt resistive divider at time zero]]
 
 > [!answer]- Answer
 >
@@ -59,6 +67,10 @@ At $t=0$ a capacitor $C=100\,\mu\mathrm F$ initially at $1\,\mathrm V$ connects 
 
 At $t=0$, a series $4\,\Omega$, $0.2\,\mathrm H$ RL branch carrying $1\,\mathrm A$ is connected to a $12\,\mathrm V$ source aligned with the current. Find $i(t)$ and the passive-polarity $v_L(t)$. In an alternative switch position the same branch is shorted through its resistor with no source; find its response instead.
 
+> [!figure] ![[C05a.svg|C5a schematic: Source connected: 12 volt drive in series with a 4 ohm resistor and 0.2 henry coil]]
+
+> [!figure] ![[C05b.svg|C5b schematic: Source-free position: the same resistor and inductor form a closed loop]]
+
 > [!answer]- Answer
 >
 > The time constant is $L/R=0.05$ s. The current cannot jump under bounded voltage. With drive, $0.2\dot i+4i=12$ and $i(\infty)=3$ A; thus
@@ -72,6 +84,8 @@ At $t=0$, a series $4\,\Omega$, $0.2\,\mathrm H$ RL branch carrying $1\,\mathrm 
 ## C6. Two successive steps
 
 A series RC has $\tau=1\,\mathrm{ms}$ and $v_C(0^-)=0$. The applied source jumps to $8\,\mathrm V$ at $t=0$, then to $2\,\mathrm V$ at $t=1\,\mathrm{ms}$. Write a piecewise response, find the value just after the second edge, and decide initially whether it charges or discharges following that edge.
+
+> [!figure] ![[C06.svg|C6 schematic: Series RC repeatedly switched by the same two-step voltage source]]
 
 > [!answer]- Answer
 >
@@ -90,6 +104,8 @@ A series RC has $\tau=1\,\mathrm{ms}$ and $v_C(0^-)=0$. The applied source jumps
 
 A source $v(t)=10\sqrt2\cos(1000t+30^\circ)\,\mathrm V$ drives a series $4\,\Omega$, $3\,\mathrm{mH}$ load. Find the RMS current phasor and time waveform, and real, reactive and apparent absorbed power. State the power factor.
 
+> [!figure] ![[C07.svg|C7 schematic: Sinusoidal voltage source driving four ohms and three millihenries in series]]
+
 > [!answer]- Answer
 >
 > The peak amplitude $10\sqrt2$ means $V=10\angle30^\circ$ V RMS. The resistor/inductor impedance is $Z=4+j3=5\angle36.87^\circ\,\Omega$. Hence
@@ -103,6 +119,10 @@ A source $v(t)=10\sqrt2\cos(1000t+30^\circ)\,\mathrm V$ drives a series $4\,\Ome
 ## C8. AC lead/lag
 
 A series RC with $R=1\,\mathrm{k}\Omega$ and $C=1\,\mu\mathrm F$ has output across the capacitor. A series RL with the same $R$ and $L=1\,\mathrm H$ has output across the inductor. Derive both voltage transfer ratios, and find magnitude and phase at $\omega=1000\,\mathrm{rad/s}$.
+
+> [!figure] ![[C08a.svg|C8a schematic: Series RC with a one kilohm resistor and one microfarad capacitor; output across the capacitor]]
+
+> [!figure] ![[C08b.svg|C8b schematic: Series RL with a one kilohm resistor and one henry coil; output across the coil]]
 
 > [!answer]- Answer
 >
@@ -126,6 +146,8 @@ A series RC with $R=1\,\mathrm{k}\Omega$ and $C=1\,\mu\mathrm F$ has output acro
 
 A $12\angle0^\circ\,\mathrm V$ RMS source at $\omega=1000\,\mathrm{rad/s}$ supplies parallel $6\,\Omega$ resistance and an inductive reactance of $8\,\Omega$. Find branch currents, input admittance and impedance, and total $P,Q$. Find the parallel capacitor giving unity power factor.
 
+> [!figure] ![[C09.svg|C9 schematic: AC source feeding parallel resistor and inductor, with optional correction capacitor on a separate parallel branch]]
+
 > [!answer]- Answer
 >
 > $Y=1/6+1/(j8)=1/6-j/8$ S. Thus $I_R=2$ A, $I_L=-j1.5$ A, and $I=2-j1.5$ A. Invert admittance by multiplying by its complex conjugate: $Z=3.84+j2.88\,\Omega$. $S=12(2+j1.5)=24+j18$ VA, so PF is $24/30=0.8$ lagging. Put $C$ in parallel so $+j\omega C$ cancels $-j/8$. Therefore $C=1/(8\omega)=125\,\mu$F. The current becomes $2$ A in phase; its real component and the resistor's $24$ W remain unchanged.
@@ -133,6 +155,8 @@ A $12\angle0^\circ\,\mathrm V$ RMS source at $\omega=1000\,\mathrm{rad/s}$ suppl
 ## C10. Conjugate matching
 
 A linear two-terminal source has $V_{\mathrm{th}}=8\angle0^\circ\,\mathrm V$ RMS and $Z_{\mathrm{th}}=5-j10\,\Omega$ at $\omega=2000\,\mathrm{rad/s}$. Choose series R and L for maximum average load power and compute that power.
+
+> [!figure] ![[C10.svg|C10 schematic: Thévenin source and its given series impedance connected to an unknown series resistor-inductor load]]
 
 > [!answer]- Answer
 >
@@ -147,6 +171,8 @@ A linear two-terminal source has $V_{\mathrm{th}}=8\angle0^\circ\,\mathrm V$ RMS
 ## C11. Series RLC half power
 
 In a series RLC let $R=10\,\Omega$, $L=20\,\mathrm{mH}$ and $C=50\,\mu\mathrm F$. Find $\omega_0,Q,\Delta\omega$, both exact half-power angular frequencies, and the current magnitude at resonance and at the half-power points for a $20\,\mathrm V$ RMS source.
+
+> [!figure] ![[C11.svg|C11 schematic: Series RLC resonance circuit with a 20 V RMS source]]
 
 > [!answer]- Answer
 >
@@ -167,6 +193,8 @@ In a series RLC let $R=10\,\Omega$, $L=20\,\mathrm{mH}$ and $C=50\,\mu\mathrm F$
 
 An ideal parallel tank has $R_p=2\,\mathrm{k}\Omega$, $L=0.1\,\mathrm H$, and $C=10\,\mu\mathrm F$. A $10\,\mathrm V$ RMS source is directly across it. Find resonant frequency in rad/s, impedance at resonance, all branch-current phasors there, and the parallel-tank $Q$ based on component losses.
 
+> [!figure] ![[C12.svg|C12 schematic: Parallel tank with three separate resistor, inductor and capacitor branches across a 10 V RMS source]]
+
 > [!answer]- Answer
 >
 > $$
@@ -182,6 +210,10 @@ An ideal series LC has $L=0.1\,\mathrm H$, $C=10\,\mu\mathrm F$. Let $i=q'$.
 (a) With no source, $q(0)=20\,\mu\mathrm C$, $i(0)=0$, find $q(t)$ and $i(t)$.
 
 (b) Restart at zero state and drive with $v_s(t)=2\cos(1000t)\,\mathrm V$. Find the resonant charge response and explain its growing envelope.
+
+> [!figure] ![[C13a.svg|C13a schematic: Isolated closed inductor-capacitor loop with its specified initial charge and zero current]]
+
+> [!figure] ![[C13b.svg|C13b schematic: The same inductor-capacitor loop driven by the sinusoidal source at zero initial state]]
 
 > [!answer]- Answer
 >
@@ -201,6 +233,10 @@ An ideal series LC has $L=0.1\,\mathrm H$, $C=10\,\mu\mathrm F$. Let $i=q'$.
 
 Two windings have $L_1=9\,\mathrm{mH}$, $L_2=16\,\mathrm{mH}$, $M=6\,\mathrm{mH}$. Find coupling coefficient $k$ and series equivalent inductance when fluxes aid and when they oppose. With secondary open, primary current entering its dot changes at $300\,\mathrm{A/s}$. Find secondary voltage from dot to undotted terminal.
 
+> [!figure] ![[C14a.svg|C14a schematic: Series-aiding and series-opposing dot connections of the coupled 9 mH and 16 mH windings]]
+
+> [!figure] ![[C14b.svg|C14b schematic: Primary current enters the dot; secondary open with its voltage referenced dot to undotted terminal]]
+
 > [!answer]- Answer
 >
 > $k=M/\sqrt{L_1L_2}=6/\sqrt{9\cdot16}=0.50$. If the shared series current enters both dots (or leaves both), the mutual contributions reinforce and $L_{\rm aid}=L_1+L_2+2M=37$ mH. If it enters one dot and leaves the other, $L_{\rm oppose}=L_1+L_2-2M=13$ mH. With the secondary open its self term is zero: $v_2=M\dot i_1=0.006(300)=+1.8$ V dot relative to undotted.
@@ -208,6 +244,8 @@ Two windings have $L_1=9\,\mathrm{mH}$, $L_2=16\,\mathrm{mH}$, $M=6\,\mathrm{mH}
 ## C15. Coupled resonators and reflected loading
 
 Two magnetically coupled series RLC loops have $R_1=R_2=4\,\Omega$, $L_1=L_2=10\,\mathrm{mH}$, $C_1=C_2=100\,\mu\mathrm F$, $M=2\,\mathrm{mH}$. Both reference currents enter dots. Drive loop 1 with $10\angle0^\circ\,\mathrm V$ RMS at $\omega=1000\,\mathrm{rad/s}$; loop 2 has no source. Find reflected resistance, both currents, and load power in loop 2. In the lossless symmetric case, give the two natural angular frequencies.
+
+> [!figure] ![[C15.svg|C15 schematic: Separate driven and undriven RLC loops with the two reference currents both entering the marked coil dots]]
 
 > [!answer]- Answer
 >
@@ -223,6 +261,8 @@ Two magnetically coupled series RLC loops have $R_1=R_2=4\,\Omega$, $L_1=L_2=10\
 
 A balanced star source has $V_{AN}=230\angle0^\circ\,\mathrm V$ RMS and ABC sequence. Its balanced star load is $20+j15\,\Omega$ per phase. Find $V_{AB}$, $I_A$, ideal neutral current, and total $P,Q$. If phase sequence reverses, say what happens to $V_{AB}$ and total power.
 
+> [!figure] ![[C16.svg|C16 schematic: Balanced star source and star load with the three phase lines and the connected neutral shown explicitly]]
+
 > [!answer]- Answer
 >
 > ABC gives $V_{BN}=230\angle-120^\circ$ V. Subtract phasors, not magnitudes:
@@ -236,6 +276,8 @@ A balanced star source has $V_{AN}=230\angle0^\circ\,\mathrm V$ RMS and ABC sequ
 ## C17. Delta branch and line currents
 
 At the terminals of a balanced delta load, $V_{AB}=400\angle0^\circ\,\mathrm V$ RMS, $V_{BC}=400\angle-120^\circ$, $V_{CA}=400\angle120^\circ$. Three $40\,\Omega$ resistors form the delta. Find $I_{AB}$, line current $I_A$ entering node A, and total real power.
+
+> [!figure] ![[C17.svg|C17 schematic: Three 40 ohm resistors connected in a delta with line current entering A and branch current from A to B]]
 
 > [!answer]- Answer
 >
@@ -251,6 +293,8 @@ At the terminals of a balanced delta load, $V_{AB}=400\angle0^\circ\,\mathrm V$ 
 
 A $2\,\mathrm V$ source, $1\,\mathrm{k}\Omega$ resistance, and forward diode are in series. The diode curve has points $(V_D,I_D)=(0.60\,\mathrm V,1.0\,\mathrm{mA})$ and $(0.70\,\mathrm V,2.0\,\mathrm{mA})$. Use linear interpolation between those points only. Write the source load line, find the operating point, and find diode power.
 
+> [!figure] ![[C18.svg|C18 schematic: Forward diode in series with a 2 volt voltage source and one kilohm resistor]]
+
 > [!answer]- Answer
 >
 > With voltage in volts and current in milliamps, the source line is $I_D=2-V_D$; its intercepts are $(0,2)$ and $(2,0)$. In the specified segment, the diode interpolation is $I_D=1+10(V_D-0.60)=10V_D-5$. Equate them: $11V_D=7$, so $V_D=7/11\approx0.6364$ V, inside the interpolation segment. Then $I_D=15/11\approx1.364$ mA and $P_D=(7/11)(15/11)\approx0.868$ mW. The device and source lines describe the same $V_D,I_D$ only at their intersection.
@@ -258,6 +302,8 @@ A $2\,\mathrm V$ source, $1\,\mathrm{k}\Omega$ resistance, and forward diode are
 ## C19. Piecewise model and consistency
 
 A diode anode is supplied by $V_s$ through $1\,\mathrm{k}\Omega$; its cathode is grounded. Use $v_D=0.65+20i_D$ in the on state (volts and amperes), $i_D=0$ off. Find $v_D,i_D$ for $V_s=0.40\,\mathrm V$, $5.0\,\mathrm V$, and $-3.0\,\mathrm V$. Compare the $5\,\mathrm V$ result with the ideal diode.
+
+> [!figure] ![[C19.svg|C19 schematic: Variable DC input, feed resistor and grounded diode cathode]]
 
 > [!answer]- Answer
 >
@@ -272,6 +318,10 @@ A $10\,\mathrm V$ peak sine drives a $100\,\Omega$ load. Derive average voltage,
 (b) An ideal full-wave bridge.
 
 In the bridge, replace each ideal diode by a constant $0.7\,\mathrm V$ drop: find the peak load voltage and first conduction angle.
+
+> [!figure] ![[C20a.svg|C20a schematic: Half-wave rectifier with one forward diode feeding the 100 ohm load]]
+
+> [!figure] ![[C20b.svg|C20b schematic: Full-wave diode bridge with AC on the left and right bridge terminals and the load across its DC output]]
 
 > [!answer]- Answer
 >
@@ -300,6 +350,14 @@ In the bridge, replace each ideal diode by a constant $0.7\,\mathrm V$ drop: fin
 
 (d) In a source-free series LC, $L=20\,\mathrm{mH}$, $C=5\,\mu\mathrm F$, $v_C(0)=2\,\mathrm V$, and $i(0)=0.1\,\mathrm A$ enters the positive capacitor terminal. Find $i(t)$.
 
+> [!figure] ![[C21a.svg|C21a schematic: A single unknown element with passive voltage polarity and the reference current entering its positive terminal]]
+
+> [!figure] ![[C21b.svg|C21b schematic: Ten volt source and feed resistor with shared-node resistor-inductor and resistor-capacitor branches]]
+
+> [!figure] ![[C21c.svg|C21c schematic: Two initially charged series capacitors with a resistor switched across their outside terminals]]
+
+> [!figure] ![[C21d.svg|C21d schematic: A closed source-free LC loop with current entering the initially positive capacitor terminal]]
+
 > [!answer]- Answer
 >
 > (a) A constant nonzero current produces a voltage ramp, with no current to maintain its level. That is a capacitor: $i=C\,dv/dt$, hence $C=0.004/(6/0.003)=2\,\mu\mathrm F$. On the falling segment $i=2\times10^{-6}(-8/0.002)=-8\,\mathrm{mA}$.
@@ -322,6 +380,10 @@ In the bridge, replace each ideal diode by a constant $0.7\,\mathrm V$ drop: fin
 
 (b) A series $4\,\Omega$, $10\,\mathrm{mH}$, $100\,\mu\mathrm F$ branch instead carries prescribed $i=200t\,\mathrm A$ for $0\le t<5\,\mathrm{ms}$, then $1\,\mathrm A$; capacitor starts uncharged. Give $v_R,v_L,v_C$ during both intervals.
 
+> [!figure] ![[C22a.svg|C22a schematic: Exponentially decaying voltage source driving the specified series resistor and capacitor]]
+
+> [!figure] ![[C22b.svg|C22b schematic: A prescribed left-to-right current through a series resistor, inductor and capacitor]]
+
 > [!answer]- Answer
 >
 > (a) The time constant is $0.002\,\mathrm s$. Substituting $i_C=Cv_C'$ into KVL gives
@@ -341,6 +403,12 @@ In the bridge, replace each ideal diode by a constant $0.7\,\mathrm V$ drop: fin
 (b) Node $V$ connects to $V_1=8\angle0^\circ$ via $j4\,\Omega$, to $V_2=2\angle90^\circ$ via $-j4\,\Omega$, and to ground via $4\,\Omega$. Sources are RMS at the same $\omega$. Find node phasor and time-domain current through the inductor from $V_1$ toward the node.
 
 (c) Find the input impedance if the two sources are shorted and the input port is now at $V$ to ground. Explain the result.
+
+> [!figure] ![[C23a.svg|C23a schematic: Series RLC divider with the output voltage measured across the inductor]]
+
+> [!figure] ![[C23b.svg|C23b schematic: An AC node fed through inductor and capacitor from two phasor rails, with a resistor to ground]]
+
+> [!figure] ![[C23c.svg|C23c schematic: Looking into the same circuit after shorting both sources, three impedance branches in parallel]]
 
 > [!answer]- Answer
 >
@@ -368,6 +436,10 @@ In the bridge, replace each ideal diode by a constant $0.7\,\mathrm V$ drop: fin
 
 (b) At the same current phasor a *different* load absorbs $12+j8\,\mathrm{VA}$. Find its RMS voltage phasor and explain why this is not the same parallel RC.
 
+> [!figure] ![[C24a.svg|C24a schematic: Input current enters the positive terminal of the parallel resistor-capacitor load]]
+
+> [!figure] ![[C24b.svg|C24b schematic: Same input current at a separate two-terminal load whose absorbed complex power is given]]
+
 > [!answer]- Answer
 >
 > (a) $I=2\angle-30^\circ\,\mathrm A$, $Y=0.25+j0.25\,\mathrm S$, $Z=2-j2\,\Omega$. Then $V=ZI=4\sqrt2\angle-75^\circ\,\mathrm V$ RMS and $S=|I|^2Z=8-j8\,\mathrm{VA}$. The instantaneous voltage is $8\cos(400t-75^\circ)\,\mathrm V$. Multiply the two waveforms and use $2\cos A\cos B=\cos(A-B)+\cos(A+B)$:
@@ -383,6 +455,8 @@ In the bridge, replace each ideal diode by a constant $0.7\,\mathrm V$ drop: fin
 ## C25. Resonance from a response curve and redesign.
 
 A series RLC response has its maximum at $f_0=2.00\,\mathrm{kHz}$ with $I_{\mathrm{peak}}=80\,\mathrm{mA}$; the exact separation of the two half-power frequencies is $200\,\mathrm{Hz}$. Take $L=40.0\,\mathrm{mH}$. Find $Q,R,C$, source peak voltage, peak inductor voltage and average dissipated power at resonance. Calculate maximum inductor and capacitor stored energies and explain whether they occur together. Reduce bandwidth to $100\,\mathrm{Hz}$ without changing $f_0$ or resonant peak current, in two ways: (i) keep $L,C$ fixed and vary $R$ and source amplitude, (ii) keep $R$ and amplitude fixed and vary $L,C$. Also state how decreasing only $C$ changes $f_0,Q$.
+
+> [!figure] ![[C25.svg|C25 schematic: Series resonance test circuit, with a 40 mH coil and unknown resistor, capacitor and source amplitude]]
 
 > [!answer]- Answer
 >
@@ -400,6 +474,8 @@ A series RLC response has its maximum at $f_0=2.00\,\mathrm{kHz}$ with $I_{\math
 
 An ABC star source has $V_{AB}=400\angle30^\circ\,\mathrm V$ RMS; per-phase feeder impedance is $0.5+j1.0\,\Omega$ and star load is $12+j9\,\Omega$ per phase. Calculate phase-A current, load-terminal phase voltage, real power in source, feeder and load, and efficiency. At $50\,\mathrm{Hz}$, size a capacitor per phase in parallel with the load to make the *load-terminal* power factor unity. Does that necessarily make the source power factor unity?
 
+> [!figure] ![[C26.svg|C26 schematic: Balanced feeder shown per phase, with the optional correction capacitor across the load and not across the source]]
+
 > [!answer]- Answer
 >
 > ABC gives $V_{AN}=400/\sqrt3\angle0^\circ\,\mathrm V$. Reduce to one phase:
@@ -416,6 +492,10 @@ An ABC star source has $V_{AB}=400\angle30^\circ\,\mathrm V$ RMS; per-phase feed
 
 An ideal emf in series with an internal resistance gives $7.2\,\mathrm V$ across a $12\,\Omega$ test load and $8.0\,\mathrm V$ across a $24\,\Omega$ test load. Identify the source equivalent. Separately, a $10\,\mathrm V$ rail connects through $10\,\Omega$ to node X and the current entering X from it is known to be $0.30\,\mathrm A$. X connects to ground through $35\,\Omega$ and to an unknown stiff rail Y through $20\,\Omega$. Find Y by KVL and KCL.
 
+> [!figure] ![[C27a.svg|C27a schematic: Unknown emf and internal resistance feeding an interchangeable 12 or 24 ohm load]]
+
+> [!figure] ![[C27b.svg|C27b schematic: Node X supplied by the 10 volt rail, with resistors to ground and to unknown rail Y]]
+
 > [!answer]- Answer
 >
 > The measurements imply $I_1=7.2/12=0.600\,\mathrm A$ and $I_2=8/24=1/3\,\mathrm A$. From $E=V_L+rI_L$, subtract the two equations: $0.8=r(0.600-1/3)$, so $r=3.00\,\Omega$ and $E=9.00\,\mathrm V$. In the separate circuit, $V_X=10-0.30(10)=7\,\mathrm V$ by KVL. The $35\,\Omega$ branch takes $0.20\,\mathrm A$, leaving $0.10\,\mathrm A$ from X toward Y, so $V_Y=7-0.10(20)=5\,\mathrm V$.
@@ -425,6 +505,10 @@ An ideal emf in series with an internal resistance gives $7.2\,\mathrm V$ across
 (a) A $10\,\mu\mathrm F$ capacitor is at $5\,\mathrm V$ at $t=0^-$. A switch then connects its positive terminal through $1\,\mathrm{k}\Omega$ to an ideal $2\,\mathrm V$ source sharing the capacitor ground. Find passive capacitor current for $t>0$, $i_C(0^+)$ and whether it is legitimate to equate it to $i_C(0^-)$. Before switching the capacitor had been unexcited for a long time except for the charging DC network.
 
 (b) An inductor $L=10\,\mathrm{mH}$ initially at $0.10\,\mathrm A$ is connected at zero to a new Thévenin equivalent of $8\,\mathrm V$ and $20\,\Omega$, aligned with that current. Find $i_L$ and $v_L$ for $t>0$, and their right limits. Assume steady DC before the switch.
+
+> [!figure] ![[C28a.svg|C28a schematic: Capacitor initially at five volts connected through a resistor to a two volt supply at time zero]]
+
+> [!figure] ![[C28b.svg|C28b schematic: Current reference direction in the initially energised inductor when connected to the new Thévenin source]]
 
 > [!answer]- Answer
 >

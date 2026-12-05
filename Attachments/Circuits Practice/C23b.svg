@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 154" width="418" height="154" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">An AC node fed through inductor and capacitor from two phasor rails, with a resistor to ground</title>
+  <rect width="418" height="154" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="87" y1="57" x2="117.5" y2="57"/>
+    <line x1="177.5" y1="57" x2="208" y2="57"/>
+    <g transform="translate(117.5 57) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="147.5" y="41" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">j4 Ω</text>
+    <line x1="208" y1="57" x2="248.5" y2="57"/>
+    <line x1="288.5" y1="57" x2="329" y2="57"/>
+    <g transform="translate(248.5 57) rotate(0) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="268.5" y="41" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">−j4 Ω</text>
+    <line x1="208" y1="57" x2="208" y2="74"/>
+    <line x1="208" y1="114" x2="208" y2="131"/>
+    <g transform="translate(208 74) rotate(90) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="232" y="99" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">4 Ω</text>
+    <circle cx="87" cy="57" r="3.4" fill="#20374c"/>
+    <circle cx="208" cy="57" r="3.4" fill="#20374c"/>
+    <circle cx="329" cy="57" r="3.4" fill="#20374c"/>
+    <text x="72" y="28" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">V₁ = 8∠0°</text>
+    <text x="341" y="28" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">V₂ = 2∠90°</text>
+    <text x="208" y="28" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">V</text>
+    <g transform="translate(198 131)"><line x1="1" y1="0" x2="19" y2="0"/><line x1="4" y1="4" x2="16" y2="4"/><line x1="7" y1="8" x2="13" y2="8"/></g>
+    <line x1="121" y1="86" x2="174" y2="86" stroke="#18527a"/>
+    <polyline points="168.735,83.123 174,86 168.735,88.877" stroke="#18527a"/>
+    <text x="147.5" y="78" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Iₗ</text>
+  </g>
+</svg>

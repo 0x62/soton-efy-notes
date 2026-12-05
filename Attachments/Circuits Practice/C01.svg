@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 153" width="416" height="153" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Node v driven by the 12 V and 6 V rails through separate resistors, with a third resistor to ground</title>
+  <rect width="416" height="153" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="87" y1="57" x2="127.5" y2="57"/>
+    <line x1="167.5" y1="57" x2="208" y2="57"/>
+    <g transform="translate(127.5 57) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="147.5" y="41" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">2 Ω</text>
+    <line x1="208" y1="57" x2="248.5" y2="57"/>
+    <line x1="288.5" y1="57" x2="329" y2="57"/>
+    <g transform="translate(248.5 57) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="268.5" y="41" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">3 Ω</text>
+    <line x1="208" y1="57" x2="208" y2="74"/>
+    <line x1="208" y1="114" x2="208" y2="131"/>
+    <g transform="translate(208 74) rotate(90) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="232" y="99" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">6 Ω</text>
+    <circle cx="87" cy="57" r="3.4" fill="#20374c"/>
+    <circle cx="208" cy="57" r="3.4" fill="#20374c"/>
+    <circle cx="329" cy="57" r="3.4" fill="#20374c"/>
+    <text x="72" y="28" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">+12 V</text>
+    <text x="341" y="28" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">+6 V</text>
+    <text x="208" y="28" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">v</text>
+    <g transform="translate(198 131)"><line x1="1" y1="0" x2="19" y2="0"/><line x1="4" y1="4" x2="16" y2="4"/><line x1="7" y1="8" x2="13" y2="8"/></g>
+  </g>
+</svg>

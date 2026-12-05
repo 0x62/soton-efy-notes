@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 150" width="410" height="150" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">A single unknown element with passive voltage polarity and the reference current entering its positive terminal</title>
+  <rect width="410" height="150" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="73" y1="78" x2="163" y2="78"/>
+    <circle cx="73" cy="78" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <rect x="163" y="57" width="80" height="42" rx="4" fill="#edf3fa"/>
+    <text x="203" y="83" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">?</text>
+    <line x1="243" y1="78" x2="322" y2="78"/>
+    <circle cx="322" cy="78" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="80" y1="50" x2="140" y2="50" stroke="#18527a"/>
+    <polyline points="134.735,47.123 140,50 134.735,52.877" stroke="#18527a"/>
+    <text x="110" y="40" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">i</text>
+    <text x="146" y="112" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+</text>
+    <text x="204" y="122" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">v</text>
+    <text x="263" y="112" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">−</text>
+  </g>
+</svg>

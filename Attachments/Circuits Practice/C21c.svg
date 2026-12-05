@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 431 178" width="431" height="178" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Two initially charged series capacitors with a resistor switched across their outside terminals</title>
+  <rect width="431" height="178" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="59" y1="50" x2="114.5" y2="50"/>
+    <line x1="154.5" y1="50" x2="210" y2="50"/>
+    <g transform="translate(114.5 50) rotate(0) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="134.5" y="34" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">6 µF</text>
+    <line x1="210" y1="50" x2="267" y2="50"/>
+    <line x1="307" y1="50" x2="364" y2="50"/>
+    <g transform="translate(267 50) rotate(0) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="287" y="34" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">3 µF</text>
+    <circle cx="59" cy="50" r="3.4" fill="#20374c"/>
+    <circle cx="210" cy="50" r="3.4" fill="#20374c"/>
+    <circle cx="364" cy="50" r="3.4" fill="#20374c"/>
+    <line x1="59" y1="50" x2="59" y2="139"/>
+    <line x1="364" y1="50" x2="364" y2="139"/>
+    <line x1="59" y1="139" x2="128.5" y2="139"/>
+    <line x1="168.5" y1="139" x2="238" y2="139"/>
+    <g transform="translate(128.5 139) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="148.5" y="123" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">1 kΩ</text>
+    <line x1="238" y1="139" x2="287" y2="139"/>
+    <line x1="315" y1="139" x2="364" y2="139"/>
+    <line x1="287" y1="139" x2="311" y2="129"/>
+    <circle cx="287" cy="139" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <circle cx="315" cy="139" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <text x="301" y="161" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Closes at t = 0</text>
+    <text x="59" y="31" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Left</text>
+    <text x="364" y="31" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Right</text>
+    <text x="132" y="80" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+  8 V  −</text>
+    <text x="287" y="80" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+  (−2 V)  −</text>
+  </g>
+</svg>

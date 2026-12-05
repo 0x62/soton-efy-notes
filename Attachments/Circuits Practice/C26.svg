@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459 196" width="459" height="196" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Balanced feeder shown per phase, with the optional correction capacitor across the load and not across the source</title>
+  <rect width="459" height="196" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="84" y1="58" x2="84" y2="84"/>
+    <line x1="84" y1="124" x2="84" y2="150"/>
+    <g transform="translate(84 84) rotate(0) translate(-20 0)"><line x1="20" y1="0" x2="20" y2="4.800000000000001"/><line x1="20" y1="35.2" x2="20" y2="40"/><circle cx="20" cy="20" r="15.2" fill="none"/><path d="M10.88,20 C15.440000000000001,13.92 24.56,26.08 29.119999999999997,20" fill="none"/></g>
+    <text x="57" y="111" text-anchor="end" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">V phase</text>
+    <line x1="84" y1="58" x2="116" y2="58"/>
+    <rect x="116" y="44" width="113" height="28" rx="4" fill="#edf3fa"/>
+    <text x="172.5" y="63" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">0.5 + j1.0 Ω</text>
+    <line x1="229" y1="58" x2="243" y2="58"/>
+    <text x="172" y="31" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Feeder</text>
+    <rect x="196" y="93" width="94" height="24" rx="4" fill="#edf3fa"/>
+    <text x="243" y="110" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">12 + j9 Ω</text>
+    <line x1="243" y1="58" x2="243" y2="93"/>
+    <line x1="243" y1="117" x2="243" y2="150"/>
+    <line x1="243" y1="58" x2="301" y2="58"/>
+    <line x1="329" y1="58" x2="387" y2="58"/>
+    <line x1="301" y1="58" x2="325" y2="48"/>
+    <circle cx="301" cy="58" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <circle cx="329" cy="58" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="387" y1="58" x2="387" y2="84"/>
+    <line x1="387" y1="124" x2="387" y2="150"/>
+    <g transform="translate(387 84) rotate(90) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="403" y="109" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">C ?</text>
+    <text x="361" y="31" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Optional correction</text>
+    <line x1="84" y1="150" x2="387" y2="150"/>
+    <circle cx="243" cy="58" r="3.4" fill="#20374c"/>
+    <circle cx="243" cy="150" r="3.4" fill="#20374c"/>
+    <text x="227" y="177" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">One phase shown; lower conductor is neutral</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 173" width="417" height="173" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Primary current enters the dot; secondary open with its voltage referenced dot to undotted terminal</title>
+  <rect width="417" height="173" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="140" y1="48" x2="140" y2="62.5"/>
+    <line x1="140" y1="122.5" x2="140" y2="137"/>
+    <g transform="translate(140 62.5) rotate(90) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="117" y="132" text-anchor="end" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">L₁ = 9 mH</text>
+    <line x1="264" y1="137" x2="264" y2="122.5"/>
+    <line x1="264" y1="62.5" x2="264" y2="48"/>
+    <g transform="translate(264 122.5) rotate(-90) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="292" y="132" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">L₂ = 16 mH</text>
+    <circle cx="150" cy="65" r="3.4" fill="#20374c"/>
+    <circle cx="252" cy="65" r="3.4" fill="#20374c"/>
+    <line x1="89" y1="48" x2="140" y2="48"/>
+    <circle cx="89" cy="48" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="264" y1="48" x2="318" y2="48"/>
+    <circle cx="318" cy="48" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="89" y1="137" x2="140" y2="137"/>
+    <circle cx="89" cy="137" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="264" y1="137" x2="318" y2="137"/>
+    <circle cx="318" cy="137" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="92" y1="24" x2="135" y2="24" stroke="#18527a"/>
+    <polyline points="129.735,21.123 135,24 129.735,26.877" stroke="#18527a"/>
+    <text x="114" y="17" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">i₁</text>
+    <line x1="173" y1="89" x2="232" y2="89" stroke-dasharray="3 4"/>
+    <text x="202" y="76" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">M = 6 mH</text>
+    <text x="329" y="53" text-anchor="start" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+</text>
+    <text x="329" y="143" text-anchor="start" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">−</text>
+    <text x="342" y="96" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">v₂</text>
+  </g>
+</svg>

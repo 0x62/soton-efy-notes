@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 195" width="462" height="195" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Separate driven and undriven RLC loops with the two reference currents both entering the marked coil dots</title>
+  <rect width="462" height="195" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="62" y1="52" x2="62" y2="79.5"/>
+    <line x1="62" y1="119.5" x2="62" y2="147"/>
+    <g transform="translate(62 79.5) rotate(0) translate(-20 0)"><line x1="20" y1="0" x2="20" y2="4.800000000000001"/><line x1="20" y1="35.2" x2="20" y2="40"/><circle cx="20" cy="20" r="15.2" fill="none"/><path d="M10.88,20 C15.440000000000001,13.92 24.56,26.08 29.119999999999997,20" fill="none"/></g>
+    <text x="60" y="169" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">10∠0° V</text>
+    <line x1="62" y1="52" x2="102.5" y2="52"/>
+    <line x1="142.5" y1="52" x2="183" y2="52"/>
+    <g transform="translate(102.5 52) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="122.5" y="36" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">R₁  4 Ω</text>
+    <line x1="62" y1="147" x2="102.5" y2="147"/>
+    <line x1="142.5" y1="147" x2="183" y2="147"/>
+    <g transform="translate(102.5 147) rotate(0) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="122.5" y="173" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">C₁  100 µF</text>
+    <line x1="183" y1="52" x2="183" y2="69.5"/>
+    <line x1="183" y1="129.5" x2="183" y2="147"/>
+    <g transform="translate(183 69.5) rotate(90) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="161" y="115" text-anchor="end" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">L₁  10 mH</text>
+    <line x1="285" y1="147" x2="285" y2="129.5"/>
+    <line x1="285" y1="69.5" x2="285" y2="52"/>
+    <g transform="translate(285 129.5) rotate(-90) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="308" y="115" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">L₂  10 mH</text>
+    <line x1="285" y1="52" x2="325" y2="52"/>
+    <line x1="365" y1="52" x2="405" y2="52"/>
+    <g transform="translate(325 52) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="345" y="36" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">R₂  4 Ω</text>
+    <line x1="285" y1="147" x2="325" y2="147"/>
+    <line x1="365" y1="147" x2="405" y2="147"/>
+    <g transform="translate(325 147) rotate(0) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="345" y="173" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">C₂  100 µF</text>
+    <line x1="405" y1="52" x2="405" y2="147"/>
+    <circle cx="193" cy="72" r="3.4" fill="#20374c"/>
+    <circle cx="275" cy="72" r="3.4" fill="#20374c"/>
+    <line x1="207" y1="104" x2="259" y2="104" stroke-dasharray="3 4"/>
+    <text x="233" y="88" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">M = 2 mH</text>
+    <line x1="159" y1="67" x2="159" y2="91" stroke="#18527a"/>
+    <polyline points="161.877,85.735 159,91 156.123,85.735" stroke="#18527a"/>
+    <text x="143" y="83" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">I₁</text>
+    <line x1="311" y1="67" x2="311" y2="91" stroke="#18527a"/>
+    <polyline points="313.877,85.735 311,91 308.123,85.735" stroke="#18527a"/>
+    <text x="328" y="83" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">I₂</text>
+  </g>
+</svg>

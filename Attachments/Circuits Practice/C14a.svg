@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 238" width="416" height="238" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">Series-aiding and series-opposing dot connections of the coupled 9 mH and 16 mH windings</title>
+  <rect width="416" height="238" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="54" y1="65" x2="101" y2="65"/>
+    <line x1="161" y1="65" x2="208" y2="65"/>
+    <g transform="translate(101 65) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="131" y="49" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">9 mH</text>
+    <line x1="208" y1="65" x2="255.5" y2="65"/>
+    <line x1="315.5" y1="65" x2="363" y2="65"/>
+    <g transform="translate(255.5 65) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="285.5" y="49" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">16 mH</text>
+    <circle cx="105" cy="54" r="3.4" fill="#20374c"/>
+    <circle cx="260" cy="54" r="3.4" fill="#20374c"/>
+    <circle cx="54" cy="65" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <circle cx="363" cy="65" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <text x="209" y="102" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Series: aiding</text>
+    <line x1="194" y1="16" x2="218" y2="16" stroke-dasharray="2 4"/>
+    <text x="162" y="20" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">M = 6 mH</text>
+    <line x1="54" y1="177" x2="101" y2="177"/>
+    <line x1="161" y1="177" x2="208" y2="177"/>
+    <g transform="translate(101 177) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="131" y="161" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">9 mH</text>
+    <line x1="363" y1="177" x2="315.5" y2="177"/>
+    <line x1="255.5" y1="177" x2="208" y2="177"/>
+    <g transform="translate(315.5 177) rotate(180) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="285.5" y="161" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">16 mH</text>
+    <circle cx="105" cy="166" r="3.4" fill="#20374c"/>
+    <circle cx="312" cy="166" r="3.4" fill="#20374c"/>
+    <circle cx="54" cy="177" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <circle cx="363" cy="177" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <text x="209" y="214" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">Series: opposing</text>
+    <line x1="194" y1="128" x2="218" y2="128" stroke-dasharray="2 4"/>
+    <text x="162" y="132" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">M = 6 mH</text>
+  </g>
+</svg>

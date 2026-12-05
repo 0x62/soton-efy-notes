@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 421 131" width="421" height="131" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">A prescribed left-to-right current through a series resistor, inductor and capacitor</title>
+  <rect width="421" height="131" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="37" y1="72" x2="73" y2="72"/>
+    <line x1="113" y1="72" x2="149" y2="72"/>
+    <g transform="translate(73 72) rotate(0) translate(0 -10)"><path d="M0,10 L4,10 L7,1 L12,19 L17,1 L22,19 L27,1 L32,19 L36,10 L40,10" fill="none"/></g>
+    <text x="93" y="56" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">4 Ω</text>
+    <line x1="149" y1="72" x2="176.5" y2="72"/>
+    <line x1="236.5" y1="72" x2="264" y2="72"/>
+    <g transform="translate(176.5 72) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="206.5" y="56" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">10 mH</text>
+    <line x1="264" y1="72" x2="303.5" y2="72"/>
+    <line x1="343.5" y1="72" x2="383" y2="72"/>
+    <g transform="translate(303.5 72) rotate(0) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="323.5" y="56" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">100 µF</text>
+    <circle cx="37" cy="72" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <circle cx="383" cy="72" r="3.5" fill="#f8fafc" stroke="#20374c"/>
+    <line x1="37" y1="51" x2="68" y2="51" stroke="#18527a"/>
+    <polyline points="62.735,48.123 68,51 62.735,53.877" stroke="#18527a"/>
+    <text x="52.5" y="43" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">i(t)</text>
+    <text x="321" y="105" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">v꜀(0) = 0</text>
+  </g>
+</svg>

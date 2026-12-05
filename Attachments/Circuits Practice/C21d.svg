@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 177" width="410" height="177" role="img" aria-labelledby="title" style="color:#20374c">
+  <title id="title">A closed source-free LC loop with current entering the initially positive capacitor terminal</title>
+  <rect width="410" height="177" rx="8" fill="#f8fafc" />
+  <g stroke="#20374c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="86" y1="42" x2="149.5" y2="42"/>
+    <line x1="209.5" y1="42" x2="273" y2="42"/>
+    <g transform="translate(149.5 42) rotate(0) translate(0 -10)"><path d="M0,10 L10,10 A5,5 0 0,1 20,10 A5,5 0 0,1 30,10 A5,5 0 0,1 40,10 A5,5 0 0,1 50,10 L60,10" fill="none"/></g>
+    <text x="179.5" y="26" text-anchor="middle" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">20 mH</text>
+    <line x1="273" y1="42" x2="273" y2="64"/>
+    <line x1="273" y1="104" x2="273" y2="126"/>
+    <g transform="translate(273 64) rotate(90) translate(0 -10)"><line x1="0" y1="10" x2="17.5" y2="10"/><line x1="17.5" y1="1" x2="17.5" y2="19"/><line x1="22.5" y1="1" x2="22.5" y2="19"/><line x1="22.5" y1="10" x2="40" y2="10"/></g>
+    <text x="295" y="89" text-anchor="start" stroke="none" fill="#20374c" font-size="14" font-family="system-ui,sans-serif">5 µF</text>
+    <line x1="86" y1="126" x2="273" y2="126"/>
+    <line x1="86" y1="42" x2="86" y2="126"/>
+    <text x="182" y="160" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">v꜀(0) = 2 V; i(0) = 0.1 A</text>
+    <line x1="136" y1="78" x2="206" y2="78" stroke="#18527a"/>
+    <polyline points="200.735,75.123 206,78 200.735,80.877" stroke="#18527a"/>
+    <text x="171" y="70" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">i(t)</text>
+    <text x="295" y="62" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">+</text>
+    <text x="295" y="110" text-anchor="middle" stroke="none" fill="#18527a" font-size="13" font-family="system-ui,sans-serif">−</text>
+  </g>
+</svg>
