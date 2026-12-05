@@ -31,7 +31,7 @@ assert.equal(Object.keys(routes).length, manifest.filter((path) => path.endsWith
 assert.equal(navigation['Year-1/ELEC1310-Mathematics/Maths-Formula-Book'],
   'y1/revision/elec1310/formula-book');
 assert.equal(routes['Year-1/Daily-Brief/2026-11-26'], 'y1/daily-brief/2026-11-26');
-const expectedPractice = {'elec1310': [null, 59], 'elec1311': ['C', 28],
+const expectedPractice = {'elec1310': [null, 69], 'elec1311': ['C', 28],
   'elec1312': ['P', 24], 'elec1313': ['D', 29]};
 const revision = await readFile(resolve(out, 'y1/revision.html'), 'utf8');
 for (const [code, [prefix, count]] of Object.entries(expectedPractice)) {
@@ -45,9 +45,13 @@ for (const [code, [prefix, count]] of Object.entries(expectedPractice)) {
     assert(a >= 0 && b > a, 'Maths practice must have Section A then Section B');
     const short = practice.slice(a, b);
     const topics = [...short.matchAll(/<h4 id="([^"]+)"[^>]*>/g)];
-    const rounds = [...short.matchAll(/<h3 id="round-[123]-20"[^>]*>/g)];
-    assert.equal(topics.length, 15, 'Expected five one-mark groups in each of three rounds');
-    assert.equal(rounds.length, 3);
+    const rounds = [...short.matchAll(/<h3 id="(round-\d+-20)"[^>]*>/g)];
+    assert.deepEqual(rounds.map(match => match[1]),
+      [1, 2, 3, 4, 5].map(n => 'round-' + n + '-20'));
+    for (const [i, round] of rounds.entries()) {
+      const chunk = short.slice(round.index, rounds[i + 1]?.index ?? short.length);
+      assert.equal((chunk.match(/<h4 id="/g) ?? []).length, 5, 'Expected five topics per round');
+    }
     for (let i = 0; i < topics.length; i++) {
       const group = short.slice(topics[i].index, topics[i + 1]?.index ?? short.length);
       const prompt = group.split('class="callout answer is-collapsible is-collapsed"')[0];
@@ -80,7 +84,7 @@ for (const [code, [prefix, count]] of Object.entries(expectedPractice)) {
     assert(book.includes('class="katex"') && !book.includes('class="katex-error"'), `Formula rendering: ${code}`);
   }
 }
-console.log('Verified 140 question groups and their collapsed worked answers, module links, and formula books');
+console.log('Verified 150 question groups and their collapsed worked answers, module links, and formula books');
 
 for (const [source, target] of Object.entries(routes)) {
   const page = await readFile(resolve(out, target + '.html'), 'utf8');
