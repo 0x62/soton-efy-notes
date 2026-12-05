@@ -317,6 +317,210 @@ Short questions in the 2025/26 format: **four independent one-mark parts per gro
 >
 > (d) $2$; the first two are independent and the third is their sum.
 
+### Round 4 [20]
+
+#### Complex numbers: division, roots and overlapping regions [4]
+
+(a) Write $(5+j)/(1-2j)$ in rectangular form. **[1]**
+
+(b) Find the monic real quadratic in $s$ with roots $1\pm4j$. **[1]**
+
+(c) Give the three cube roots of $-8$ in polar form. **[1]**
+
+(d) Does $z=2+j$ satisfy both $|z-2|\le1$ and $|z-j|<3$? **[1]**
+
+> [!answer]- Answer
+>
+> (a) Multiply by $(1+2j)/(1+2j)$ to get $(3+11j)/5$.
+>
+> (b) $(s-1)^2+16=s^2-2s+17$.
+>
+> (c) Each root has modulus $2$. The angles are $\pi/3$, $\pi$ and $5\pi/3$, found by dividing $\pi+2k\pi$ by $3$.
+>
+> (d) Yes. The distances are $1$ and $2$, respectively.
+
+#### Differentiation: limits, logs, products and partials [4]
+
+(a) Find $\lim_{x\to2}(x^2-4)/(x-2)$. **[1]**
+
+(b) Differentiate $\log_3(2+x^4)$. **[1]**
+
+(c) If $f(x)=x\cos x$, find $f'(0)$. **[1]**
+
+(d) For $g(x,y)=2x^3y-xy^2$, find $\partial g/\partial x$. **[1]**
+
+> [!answer]- Answer
+>
+> (a) Factor the numerator as $(x-2)(x+2)$. For $x\ne2$ the fraction is $x+2$, so the limit is $4$.
+>
+> (b) $4x^3/[(2+x^4)\ln 3]$, from $\log_3 u=\ln u/\ln 3$.
+>
+> (c) $f'=\cos x-x\sin x$, so $f'(0)=1$.
+>
+> (d) $6x^2y-y^2$; hold $y$ fixed.
+
+#### Integration: recognise the inner derivative [4]
+
+(a) Find $\int\tan(2x)\,dx$ on an interval where it is defined. **[1]**
+
+(b) Find $\int x/(x^2-9)\,dx$ on an interval where it is defined. **[1]**
+
+(c) Find $\int 4^x\,dx$. **[1]**
+
+(d) Find $\int_0^1 xe^{-x^2}\,dx$. **[1]**
+
+> [!answer]- Answer
+>
+> (a) $-\frac12\ln|\cos(2x)|+C$. The derivative of $\cos(2x)$ is $-2\sin(2x)$.
+>
+> (b) $\frac12\ln|x^2-9|+C$. The derivative of the denominator is $2x$.
+>
+> (c) $4^x/\ln 4+C$, since differentiating $4^x$ introduces a factor of $\ln 4$.
+>
+> (d) $\left[-\frac12e^{-x^2}\right]_0^1=(1-e^{-1})/2$.
+
+#### ODEs: exactness, separation and solution forms [4]
+
+(a) Is $(3x+2xy)\,dx+(\frac12x^2+y)\,dy=0$ exact? **[1]**
+
+(b) Find the general solution of $y'=2x(y-1)$. **[1]**
+
+(c) Give a basis of solutions of $y''-3y'-4y=0$. **[1]**
+
+(d) One solution of $y''+6y'+9y=0$ is $e^{-3x}$. Give a linearly independent second solution. **[1]**
+
+> [!answer]- Answer
+>
+> (a) No. Differentiate the coefficient of $dx$ with respect to $y$ to get $2x$, and the coefficient of $dy$ with respect to $x$ to get $x$. They do not agree as functions.
+>
+> (b) $y=1+Ce^{x^2}$. Separating gives $\ln|y-1|=x^2+\text{constant}$, and $C=0$ includes $y=1$.
+>
+> (c) $\{e^{4x},e^{-x}\}$, since $r^2-3r-4=(r-4)(r+1)$.
+>
+> (d) $xe^{-3x}$, since $-3$ is a repeated characteristic root.
+
+#### Linear algebra: columns, rank and null space [4]
+
+(a) Find $Av$ for $A=\begin{pmatrix}1&2&-1\\0&-1&3\end{pmatrix}$ and $v=\begin{pmatrix}2\\1\\1\end{pmatrix}$. **[1]**
+
+(b) Write the standard matrix of $T(x,y)=(x+y,2x,y-x)$. **[1]**
+
+(c) Give a basis for the image of $\begin{pmatrix}1&-2\\-3&6\end{pmatrix}$. **[1]**
+
+(d) Give a basis for the kernel of $\begin{pmatrix}1&-2\\-3&6\end{pmatrix}$. **[1]**
+
+> [!answer]- Answer
+>
+> (a) $\begin{pmatrix}3\\2\end{pmatrix}$, from $2+2-1$ and $-1+3$.
+>
+> (b) $\begin{pmatrix}1&1\\2&0\\-1&1\end{pmatrix}$; the columns are $T(1,0)$ and $T(0,1)$.
+>
+> (c) $\{(1,-3)\}$; the second column is $-2$ times the first.
+>
+> (d) $\{(2,1)\}$; the row equations reduce to $x-2y=0$.
+
+### Round 5 [20]
+
+#### Complex numbers: conjugation, argument and polar form [4]
+
+(a) Find the real part of $(2-3j)\overline{(1+2j)}$. **[1]**
+
+(b) Give the principal argument in $(-\pi,\pi]$ of $-\sqrt3-j$. **[1]**
+
+(c) Give all fourth roots of $16j$ in polar form. **[1]**
+
+(d) If $\log z=\ln 3+j(-\pi/3+2k\pi)$ with $k\in\mathbb Z$, give $z$ in rectangular form. **[1]**
+
+> [!answer]- Answer
+>
+> (a) $-4$, since $(2-3j)(1-2j)=-4-7j$.
+>
+> (b) $-5\pi/6$. The reference angle is $\pi/6$, and the real and imaginary parts are both negative.
+>
+> (c) $2e^{j(\pi/8+k\pi/2)}$ for $k=0,1,2,3$. Divide $\pi/2+2k\pi$ by $4$.
+>
+> (d) $3e^{-j\pi/3}=\frac32-\frac{3\sqrt3}{2}j$.
+
+#### Differentiation: supplied series, quotient and slopes [4]
+
+(a) Given $e^u=1+u+u^2/2!+\cdots$, find $\lim_{x\to0}(e^{3x}-1)/x$. **[1]**
+
+(b) Differentiate $x/(1+x)$ for $x\ne-1$. **[1]**
+
+(c) Let $f(x)=x^2$ for $x<0$ and $f(x)=ax$ for $x\ge0$. Find $a$ for differentiability at $0$. **[1]**
+
+(d) For $x(t)=t^2$, $y(t)=\cos t$ and $t>0$, find $dy/dx$. **[1]**
+
+> [!answer]- Answer
+>
+> (a) $3$. Substituting $u=3x$ leaves $3x$ as the first term of the numerator, which becomes $3$ after division by $x$.
+>
+> (b) $[(1+x)-x]/(1+x)^2=1/(1+x)^2$.
+>
+> (c) $a=0$. The two pieces meet at $0$; the left slope is $0$ and the right slope is $a$.
+>
+> (d) $(dy/dt)/(dx/dt)=-\sin t/(2t)$.
+
+#### Integration: powers, parts, bounds and midpoint rule [4]
+
+(a) Find $\int dx/\sqrt{2x+5}$ for $x>-5/2$. **[1]**
+
+(b) Find $\int xe^x\,dx$. **[1]**
+
+(c) For $F(x)=\int_0^{x^2}\cos t\,dt$, find $F'(x)$. **[1]**
+
+(d) Estimate $\int_1^5\ln x\,dx$ with the midpoint rule using two equal subintervals. Leave your answer exact. **[1]**
+
+> [!answer]- Answer
+>
+> (a) $\sqrt{2x+5}+C$: integrate the power $-1/2$, then divide by the inner derivative $2$.
+>
+> (b) $xe^x-e^x+C$. In integration by parts, differentiate $x$ and integrate $e^x$.
+>
+> (c) $2x\cos(x^2)$. Evaluate the integrand at the upper limit $x^2$, then multiply by the derivative $2x$ of that limit.
+>
+> (d) $2(\ln 2+\ln 4)=2\ln 8$. The width is $2$ and the midpoints are $2$ and $4$.
+
+#### ODEs: exactness, integrating factors and equilibria [4]
+
+(a) Is $(2xy+1)\,dx+(x^2+3y)\,dy=0$ exact? **[1]**
+
+(b) Find an integrating factor for $y'-y=x$. **[1]**
+
+(c) Give a real basis of solutions of $y''+4y'+13y=0$. **[1]**
+
+(d) Find the constant solution of $y'+0.2y=3$. **[1]**
+
+> [!answer]- Answer
+>
+> (a) Yes. The coefficient of $dx$ differentiated with respect to $y$, and that of $dy$ differentiated with respect to $x$, both give $2x$.
+>
+> (b) $\mu=e^{\int -1\,dx}=e^{-x}$.
+>
+> (c) $\{e^{-2x}\cos(3x),e^{-2x}\sin(3x)\}$ from the roots $-2\pm3j$.
+>
+> (d) $y=15$. A constant solution has $y'=0$, leaving $0.2y=3$.
+
+#### Linear algebra: composition, coordinates and span [4]
+
+(a) Let $T(x,y)=(y,x)$ and $S(x,y)=(2x,y)$. Find $(S\circ T)(1,3)$. **[1]**
+
+(b) Give the coordinates of $(5,2)$ in the ordered basis $((1,0),(1,1))$. **[1]**
+
+(c) For what $k$ is $\begin{pmatrix}k&1\\6&2\end{pmatrix}$ singular? **[1]**
+
+(d) Find the dimension of the span of $(1,0,2)$, $(0,1,1)$ and $(2,1,5)$. **[1]**
+
+> [!answer]- Answer
+>
+> (a) $(6,1)$. First $T(1,3)=(3,1)$, then $S(3,1)=(6,1)$.
+>
+> (b) $(3,2)$, since $3(1,0)+2(1,1)=(5,2)$.
+>
+> (c) $k=3$, from $\det=2k-6=0$.
+>
+> (d) $2$. The first two vectors are independent; the third is twice the first plus the second.
+
 ## Section B
 
 Longer questions and multi-mark practice. The marks are practice guidance, not the official marking scheme.
