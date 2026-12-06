@@ -53,8 +53,9 @@ jobs:
               for name, path in expected.items():
                   data = archive.read(name)
                   assert data == path.read_bytes(), name
-                  if name.endswith(".tex"):
-                      assert b"MIT License" in data and b"Benedict Lewis (ben@bl.je)" in data, name
+                  assert b"https://creativecommons.org/licenses/by-nc-sa/4.0/" in data, name
+                  assert b"Benedict Lewis (ben@bl.je)" in data, name
+                  assert b"MIT License" not in data, name
           PYTHON
       - name: Install locked Quartz dependencies
         working-directory: .quartz/engine
