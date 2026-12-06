@@ -1,38 +1,18 @@
-% MIT License
-%
 % Copyright (c) 2026 Benedict Lewis (ben@bl.je)
-%
-% Permission is hereby granted, free of charge, to any person obtaining a copy
-% of this software and associated documentation files (the "Software"), to deal
-% in the Software without restriction, including without limitation the rights
-% to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-% copies of the Software, and to permit persons to whom the Software is
-% furnished to do so, subject to the following conditions:
-%
-% The above copyright notice and this permission notice shall be included in all
-% copies or substantial portions of the Software.
-%
-% THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-% IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-% FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-% AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-% LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-% OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-% SOFTWARE.
+% Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+% https://creativecommons.org/licenses/by-nc-sa/4.0/
 %
 % Evidence: ELEC1312 lecture/topic notes and the C1-C10 practical.
 % Foundations: Functions & Control Flow, Operators & Arrays, Pointers, Strings
 % & Files, Structures & Dynamic Memory, Modular Programs & Command Line.
 % Embedded: Embedded Programming & Architecture, Digital Input & Output,
 % Timers & Counters, Analogue Input, Serial Communication; C8 PWM, C10 ADC/ISR.
-% No verified ELEC1312 past-paper sample. Stripes indicate only core lecture
-% or lab practice. No solid past-paper material is assigned.
 % Editable reconstruction from the published 30 November 2026 PDF.
 % The original PDF is authoritative; this source recreates the text, equations
 % and three-column A4 design without including the original PDF as artwork.
 % Compile with pdflatex Programming-Revision-A4.tex.
 \documentclass[a4paper]{article}
-\usepackage{fix-cm,amsmath,amssymb,xcolor,tikz}
+\usepackage{fix-cm,amsmath,amssymb}
 \usepackage[a4paper,margin=5mm]{geometry}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -44,50 +24,6 @@
 \newcommand{\p}[1]{\noindent #1\par\vspace{.45pt}}
 \newcommand{\m}[1]{\p{\hfill\(\displaystyle #1\)\hfill\null}\vspace{.45pt}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\definecolor{revisionfill}{HTML}{EAEAEA}
-\definecolor{papersurface}{HTML}{FDFDFD}
-\definecolor{paperstroke}{HTML}{E3E3E3}
-\newsavebox{\prioritybox}
-\def\keyexam{e}
-\def\keylikely{l}
-% Draw explicit RGB strokes rather than an uncoloured PDF pattern.
-% Some viewers render the latter as black instead of inheriting its tint.
-\newcommand{\revisionshading}[2]{%
-  \tikz[inner sep=0pt,outer sep=0pt]{%
-    \path[use as bounding box] (0,0) rectangle (#1,#2);
-    \begin{pgfinterruptboundingbox}
-      \begin{scope}
-        \clip (0,0) rectangle (#1,#2);
-        \fill[papersurface] (0,0) rectangle (#1,#2);
-        \pgfmathtruncatemacro{\firstline}{-ceil((#2)/(5pt))}
-        \pgfmathtruncatemacro{\lastline}{floor((#1)/(5pt))}
-        \foreach \n in {\firstline,...,\lastline}{%
-          \draw[paperstroke,line width=.45pt]
-            ({\n*5pt},0) -- ({\n*5pt+#2},#2);
-        }
-      \end{scope}
-    \end{pgfinterruptboundingbox}
-  }%
-}
-\newcommand{\shadebox}[2]{%
-  \sbox{\prioritybox}{#2}%
-  \def\choice{#1}%
-  \ifx\choice\keyexam
-    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
-      \tikz[inner sep=0pt,outer sep=0pt]{\path[fill=revisionfill] (0,0) rectangle (\wd\prioritybox,\dimexpr\ht\prioritybox+\dp\prioritybox\relax);}}}%
-  \else\ifx\choice\keylikely
-    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
-      \revisionshading{\wd\prioritybox}{\dimexpr\ht\prioritybox+\dp\prioritybox\relax}}}%
-  \fi\fi
-  \usebox{\prioritybox}%
-}
-\newcommand{\priorityline}[2]{\noindent\shadebox{#1}{%
-  \parbox[t]{\linewidth}{\raggedright\hspace*{.55pt}\strut #2\strut}}\par}
-\newcommand{\core}[1]{\priorityline{l}{#1}\vspace{.25pt}}
-
-
-\newcommand{\coremath}[1]{\core{\hfill\(\displaystyle #1\)\hfill\null}}
-\newcommand{\keystripe}{\raisebox{.2pt}{\shadebox{l}{\rule[-1pt]{0pt}{5.9pt}\hspace{8mm}}}}
 
 \begin{document}
 \fontsize{7.3}{8.6}\selectfont
@@ -95,111 +31,100 @@
 \begin{minipage}[t]{\colw}\vspace{0pt}\raggedright
 \mainhead{C types, operators and tracing}
 \subhead{Conversions}
-\core{Two integer operands divide towards zero: \code{7/2} $\to 3$; \code{double y = 7/2;} still gives 3.0. Use \code{(double)7/2} for 3.5. For signed values, remainder has dividend's sign.}
-\core{Unsigned $n$-bit: 0 to $2^n-1$, arithmetic wraps. Two's complement: $-2^{n-1}$ to $2^{n-1}-1$; C signed arithmetic overflow is undefined. Narrowing to unsigned keeps low bits. E.g.\ \code{-1 < 1u} is false: \code{-1} converts to \code{UINT_MAX}.}
+\p{Two integer operands divide towards zero: \code{7/2} $\to 3$; \code{double y = 7/2;} still gives 3.0. Use \code{(double)7/2} for 3.5. For signed values, remainder has dividend's sign.}
+\p{Unsigned $n$-bit: 0 to $2^n-1$, arithmetic wraps. Two's complement: $-2^{n-1}$ to $2^{n-1}-1$; C signed arithmetic overflow is undefined. Narrowing to unsigned keeps low bits. E.g.\ \code{-1 < 1u} is false: \code{-1} converts to \code{UINT_MAX}.}
 \p{Small integers promote before arithmetic. Cast before multiplying if necessary: \code{(uint32_t)a * b}. Use fixed widths from \code{<stdint.h>}; don't assume the size of \code{int}.}
 \subhead{Precedence and evaluation}
 \p{Prefix unary $\to$ mult/div/rem $\to$ add/sub $\to$ shift $\to$ comparison/equality $\to$ bitwise AND/XOR/OR $\to$ logical AND/OR $\to$ assignment. Parenthesise masks.}
-\core{\code{&&}, \code{||} short-circuit. \code{d != 0 && n/d > 1} guards division; \code{&} does not. \code{==} compares; \code{=} assigns.}
+\p{\code{&&}, \code{||} short-circuit. \code{d != 0 && n/d > 1} guards division; \code{&} does not. \code{==} compares; \code{=} assigns.}
 \p{\code{++i} gives new value; \code{i++} gives old. Avoid multiple unsequenced changes to the same variable, e.g.\ \code{i = i++ + 1;}.}
 \subhead{Control flow}
 \p{\code{while} tests before entry; \code{do} tests afterwards. \code{continue} goes to next iteration; in \code{for} the update still runs. \code{break} exits innermost loop or switch. Missing \code{break} in a switch falls through.}
-\core{Trace each statement in order: variable values, branch truth, loop index changes, then printed output.}
+\p{Trace each statement in order: variable values, branch truth, loop index changes, then printed output.}
 \mainhead{Arrays, pointers and structures}
-\core{\code{a[i]} is \code{*(a + i)}. Pointer addition steps in objects, not bytes. One-past pointer may be formed, not read or written. Traverse \code{0 <= i < n}; start at 1 if using \code{a[i-1]}.}
-\core{\code{&x} is address; \code{*p} is designated object; \code{p->m} is \code{(*p).m}. Aliases share the object; advancing one pointer does not move the other.}
+\p{\code{a[i]} is \code{*(a + i)}. Pointer addition steps in objects, not bytes. One-past pointer may be formed, not read or written. Traverse \code{0 <= i < n}; start at 1 if using \code{a[i-1]}.}
+\p{\code{&x} is address; \code{*p} is designated object; \code{p->m} is \code{(*p).m}. Aliases share the object; advancing one pointer does not move the other.}
 \p{\code{void inc(int *p) { ++*p; }} \code{/* inc(&x) */}}
-\core{C passes everything by value. Pass \code{&x} to mutate \code{x}; pass \code{&p} to replace the caller's pointer. Never return an address into an expired local object.}
-\core{\code{sizeof a / sizeof a[0]} counts a real array, not a pointer or array parameter. Pass its length separately.}
+\p{C passes everything by value. Pass \code{&x} to mutate \code{x}; pass \code{&p} to replace the caller's pointer. Never return an address into an expired local object.}
+\p{\code{sizeof a / sizeof a[0]} counts a real array, not a pointer or array parameter. Pass its length separately.}
 \p{Row-major \code{a[r][c]} in a flat buffer: \code{r*cols+c}. A contiguous 2D array decays to pointer-to-row, not \code{T **}.}
 \p{\code{struct} stores named members (may have padding); \code{enum} names state values. Struct assignment copies members, not data pointed to by pointer members.}
 \mainhead{Strings, files and input}
 \p{Strings terminate with NUL \code{'\0'}; \code{strlen} does not count it. To copy without overlapping: require \code{strlen(src) < cap}, then \code{memcpy(dst, src, n+1)}.}
-\core{\code{strcmp(a,b)==0} tests string equality. \code{fgets} bounds input and can retain newline; check its return. \code{snprintf} truncation if result $\geq$ capacity; negative means error.}
+\p{\code{strcmp(a,b)==0} tests string equality. \code{fgets} bounds input and can retain newline; check its return. \code{snprintf} truncation if result $\geq$ capacity; negative means error.}
 \subhead{Input, output and errors}
 \p{Formatted I/O: match widths and types; \texttt{\%d} signed int, \texttt{\%u} unsigned int, \texttt{\%zu} \code{size_t}. \code{printf} uses \texttt{\%f} for double; \code{scanf} uses \texttt{\%f} for \code{float *}, \texttt{\%lf} for \code{double *}. Check number of conversions.}
-\core{Check \code{fopen}; read \code{fgetc} into \code{int}, compare with \code{EOF}, then check \code{ferror} and \code{fclose}. \code{while(!feof(f))} tests too early. Use \code{"rb"} for raw bytes.}
+\p{Check \code{fopen}; read \code{fgetc} into \code{int}, compare with \code{EOF}, then check \code{ferror} and \code{fclose}. \code{while(!feof(f))} tests too early. Use \code{"rb"} for raw bytes.}
 \p{\code{argc} includes program name. With \code{strtol}: set \code{errno=0}; reject no digits, unwanted suffix, \code{ERANGE} or range violation before narrowing.}
 \p{\code{fread(dst, sizeof *dst, n, f)} returns the number of full elements read, not bytes unless element size is 1. Do not assume raw structs are a portable file format.}
 \end{minipage}\hfill
 \begin{minipage}[t]{\colw}\vspace{0pt}\raggedright
 \mainhead{Lifetime, memory and modular C}
 \p{Automatic locals die on return; static storage lives throughout the run; heap allocations live until freed. Stack is typically locals/call state; heap is dynamic. Flash stores code; SRAM holds runtime data; EEPROM retains writable data.}
-\core{\code{malloc} is uninitialised; \code{calloc} zeroes bytes; both may fail. Guard \code{n > SIZE_MAX / sizeof *p}. Handle \code{n==0} explicitly; don't rely on \code{realloc(p,0)}.}
+\p{\code{malloc} is uninitialised; \code{calloc} zeroes bytes; both may fail. Guard \code{n > SIZE_MAX / sizeof *p}. Handle \code{n==0} explicitly; don't rely on \code{realloc(p,0)}.}
 \p{\code{int *tmp = realloc(p, n * sizeof *p);}\\%
 \code{if (tmp) p = tmp; /* n > 0, checked */}}
 \p{Failure leaves old block valid; success invalidates old aliases even if address unchanged. New bytes uninitialised. \code{free} once; no use after free.}
 \subhead{Build and linkage}
-\core{Preprocess (includes/macros) $\to$ compile (assembly) $\to$ assemble (.o) $\to$ link (resolve symbols) $\to$ executable/ELF. \code{gcc -c} stops before linking.}
+\p{Preprocess (includes/macros) $\to$ compile (assembly) $\to$ assemble (.o) $\to$ link (resolve symbols) $\to$ executable/ELF. \code{gcc -c} stops before linking.}
 \p{Header: declarations, types, guarded includes. Source: one externally linked definition per symbol. \code{extern} declares storage owned elsewhere; file-scope \code{static} limits linkage to that translation unit.}
 \p{Macro arguments need parentheses and mustn't be evaluated twice if they have side effects.}
 \subhead{Test and debug}
 \p{Separate pure calculations from register I/O; test below/on/above each boundary, empty/single, and overflow. Tests run code; static analysis does not; debugger inspects specific execution.}
 \mainhead{AVR architecture and assembly}
-\core{Harvard: separate program/data memories and address spaces. AVR ALU works on registers; load/store moves data. Memory-mapped registers control peripherals.}
-\core{ATmega644P SRAM: 4096 bytes. Budget buffers ($n\times$ bytes/sample), static data, worst stack and heap. Clock is not instruction rate: sum cycles including taken branches.}
+\p{Harvard: separate program/data memories and address spaces. AVR ALU works on registers; load/store moves data. Memory-mapped registers control peripherals.}
+\p{ATmega644P SRAM: 4096 bytes. Budget buffers ($n\times$ bytes/sample), static data, worst stack and heap. Clock is not instruction rate: sum cycles including taken branches.}
 \m{t=\frac{\text{CPU cycles}}{f_{\rm CPU}}}
-\core{\code{LDI} loads immediate (r16--r31); \code{LD/ST} via pointer; \code{IN/OUT} address I/O; \code{CP} sets flags without writing operand. \code{BREQ/BRNE}: Z set/clear.}
+\p{\code{LDI} loads immediate (r16--r31); \code{LD/ST} via pointer; \code{IN/OUT} address I/O; \code{CP} sets flags without writing operand. \code{BREQ/BRNE}: Z set/clear.}
 \p{\code{ldi r18,4; loop: dec r18; brne loop} takes $1+4+3(2)+1=12$ cycles. BRNE tests Z set by DEC.}
 \p{ISP/JTAG can flash a blank MCU; JTAG can also halt/debug. Logic-level UART logs from running firmware; flashing over UART needs a compatible bootloader.}
 \mainhead{GPIO and bit masks}
-\core{Let \code{m = _BV(b)}: mask with bit $b$ set. For ordinary register bits, read--modify--write preserves other bits.}
-\core{\code{reg |= m; /* set */}\\%
+\p{Let \code{m = _BV(b)}: mask with bit $b$ set. For ordinary register bits, read--modify--write preserves other bits.}
+\p{\code{reg |= m; /* set */}\\%
 \code{reg &= ~m; /* clear */}\\%
 \code{reg ^= m; /* toggle */}\\%
 Test: \code{(reg & m) != 0}.}
-\core{\code{DDRx}: 1 output, 0 input. \code{PORTx}: output latch or input pull-up enable. \code{PINx}: actual sampled pin state. On classic AVR, writing a 1 to \code{PINx} toggles that output latch, not direction.}
-\core{Button to GND: clear DDR bit, set PORT bit for pull-up; pressed when \code{(PINx & m) == 0}.}
+\p{\code{DDRx}: 1 output, 0 input. \code{PORTx}: output latch or input pull-up enable. \code{PINx}: actual sampled pin state. On classic AVR, writing a 1 to \code{PINx} toggles that output latch, not direction.}
+\p{Button to GND: clear DDR bit, set PORT bit for pull-up; pressed when \code{(PINx & m) == 0}.}
 \p{Debounce: sample periodically. A changed candidate resets run length to 1. Commit after $k$ consecutive samples; emit only on stable state change.}
 \mainhead{Interrupts and shared state}
-\core{Polling checks flags repeatedly; ISR runs asynchronously. Enable peripheral interrupt and global \code{sei()}; keep ISR short. Know which flags are write-one-to-clear: avoid \code{|=} on a register of W1C flags.}
-\core{\code{volatile} forces shared memory accesses, not atomicity. Copy multibyte shared state while masked; restore prior interrupt state, not a blind \code{sei()}.}
+\p{Polling checks flags repeatedly; ISR runs asynchronously. Enable peripheral interrupt and global \code{sei()}; keep ISR short. Know which flags are write-one-to-clear: avoid \code{|=} on a register of W1C flags.}
+\p{\code{volatile} forces shared memory accesses, not atomicity. Copy multibyte shared state while masked; restore prior interrupt state, not a blind \code{sei()}.}
 \p{\code{ATOMIC_BLOCK(ATOMIC_RESTORESTATE)}\\%
 \code{{ copy = ticks; }}}
 \end{minipage}\hfill
 \begin{minipage}[t]{\colw}\vspace{0pt}\raggedright
 \mainhead{Timers, CTC and PWM}
-\core{$N$ is clock prescaler; tick period $N/f_{\rm CPU}$. Ticks from 0 through TOP: TOP+1. Normal $b$-bit counter overflows every $2^b$ ticks (from zero).}
+\p{$N$ is clock prescaler; tick period $N/f_{\rm CPU}$. Ticks from 0 through TOP: TOP+1. Normal $b$-bit counter overflows every $2^b$ ticks (from zero).}
 \subhead{Compare-match (CTC)}
-\coremath{f_{\rm match}=\frac{f_{\rm CPU}}{N(1+\mathrm{OCR})},\quad f_{\rm pin}=\frac{f_{\rm match}}{2}}
-\core{Pin formula is for toggle on every match. Solve for OCR, compare adjacent integer settings and check TOP/register range. Preloading to $p$ leaves $2^b-p$ ticks to overflow.}
+\m{f_{\rm match}=\frac{f_{\rm CPU}}{N(1+\mathrm{OCR})},\quad f_{\rm pin}=\frac{f_{\rm match}}{2}}
+\p{Pin formula is for toggle on every match. Solve for OCR, compare adjacent integer settings and check TOP/register range. Preloading to $p$ leaves $2^b-p$ ticks to overflow.}
 \p{\code{TCCRnA/B}: mode, compare-output and clock select; \code{TCNTn}: count; \code{OCRnA/B}: compare thresholds; \code{TIMSKn}: interrupt enables; \code{TIFRn}: flags. OC output pin must be output.}
 \subhead{Fast PWM, non-inverting}
-\coremath{f_{\rm PWM}=\frac{f_{\rm CPU}}{N(1+\mathrm{TOP})},\quad D\approx\frac{1+\mathrm{OCR}}{1+\mathrm{TOP}}}
-\core{Duty formula for interior OCR in AVR fast PWM. Check mode and endpoint behaviour: OCR=0 can give a narrow pulse, TOP can give constant high. Phase-correct counts up/down: $2\,\mathrm{TOP}$ ticks. Average $V_{\rm low}+D(V_{\rm high}-V_{\rm low})$. PWM pin still only drives the two levels.}
+\m{f_{\rm PWM}=\frac{f_{\rm CPU}}{N(1+\mathrm{TOP})},\quad D\approx\frac{1+\mathrm{OCR}}{1+\mathrm{TOP}}}
+\p{Duty formula for interior OCR in AVR fast PWM. Check mode and endpoint behaviour: OCR=0 can give a narrow pulse, TOP can give constant high. Phase-correct counts up/down: $2\,\mathrm{TOP}$ ticks. Average $V_{\rm low}+D(V_{\rm high}-V_{\rm low})$. PWM pin still only drives the two levels.}
 \mainhead{Analogue input and sampling}
 \subhead{Quantisation and throughput}
-\coremath{\mathrm{LSB}=\frac{V_{\rm ref}}{2^b},\quad k\approx\left\lfloor\frac{V_{\rm in}}{\mathrm{LSB}}\right\rfloor}
-\core{Ideal floor model: clamp to $0\ldots2^b-1$ (follow question's quantiser). AVR ADC is 10-bit; normal conversion takes 13 ADC clocks, first takes 25.}
-\coremath{f_{\rm ADC}=\frac{f_{\rm CPU}}{N_{\rm ADC}},\quad f_s\lesssim\frac{f_{\rm ADC}}{13}}
+\m{\mathrm{LSB}=\frac{V_{\rm ref}}{2^b},\quad k\approx\left\lfloor\frac{V_{\rm in}}{\mathrm{LSB}}\right\rfloor}
+\p{Ideal floor model: clamp to $0\ldots2^b-1$ (follow question's quantiser). AVR ADC is 10-bit; normal conversion takes 13 ADC clocks, first takes 25.}
+\m{f_{\rm ADC}=\frac{f_{\rm CPU}}{N_{\rm ADC}},\quad f_s\lesssim\frac{f_{\rm ADC}}{13}}
 \p{For ideal band-limited sampling need $f_s>2f_{\max}$; use analogue anti-alias filtering. Comparator gives one threshold bit, not a voltage code.}
 \subhead{ATmega644P conversion}
-\core{\code{ADMUX}: reference/channel/result alignment. \code{ADCSRA}: enable, start, prescaler and flags. Set \code{ADSC}, wait for clear in single-shot mode.}
-\core{Right adjusted: read \code{ADCL} first (latches result), then \code{ADCH} (unlocks); combine \code{lo | ((uint16_t)hi << 8)} with separate reads. Left adjusted: \code{ADCH} alone gives top 8 bits. Timer trigger gives regular cadence.}
+\p{\code{ADMUX}: reference/channel/result alignment. \code{ADCSRA}: enable, start, prescaler and flags. Set \code{ADSC}, wait for clear in single-shot mode.}
+\p{Right adjusted: read \code{ADCL} first (latches result), then \code{ADCH} (unlocks); combine \code{lo | ((uint16_t)hi << 8)} with separate reads. Left adjusted: \code{ADCH} alone gives top 8 bits. Timer trigger gives regular cadence.}
 \mainhead{UART, SPI and I$^2$C}
 \subhead{UART: asynchronous, cross TX/RX}
-\coremath{\mathrm{baud}=\frac{f_{\rm CPU}}{16(1+\mathrm{UBRR})},\quad t_{\rm frame}=\frac{\text{frame bits}}{\mathrm{baud}}}
-\core{Normal AVR mode above; divisor 8 with \code{U2X}. Choose divisor using actual baud error. 8N1: 1 start + 8 data + 1 stop, 10 bits total. TX idles high, common ground.}
+\m{\mathrm{baud}=\frac{f_{\rm CPU}}{16(1+\mathrm{UBRR})},\quad t_{\rm frame}=\frac{\text{frame bits}}{\mathrm{baud}}}
+\p{Normal AVR mode above; divisor 8 with \code{U2X}. Choose divisor using actual baud error. 8N1: 1 start + 8 data + 1 stop, 10 bits total. TX idles high, common ground.}
 \subhead{SPI: clocked, full-duplex}
-\core{MOSI controller to peripheral, MISO reverse; active-low CS frames transfers. CPOL sets idle; CPHA=0 samples leading edge, CPHA=1 trailing. CPOL=0: leading rising; CPOL=1: leading falling.}
-\core{Set AVR hardware SS as output for master. Write \code{SPDR}; wait for \code{SPIF}; read \code{SPDR}. Check CS/clock edges and MSB/LSB order on a raw trace before blaming the decoder.}
+\p{MOSI controller to peripheral, MISO reverse; active-low CS frames transfers. CPOL sets idle; CPHA=0 samples leading edge, CPHA=1 trailing. CPOL=0: leading rising; CPOL=1: leading falling.}
+\p{Set AVR hardware SS as output for master. Write \code{SPDR}; wait for \code{SPIF}; read \code{SPDR}. Check CS/clock edges and MSB/LSB order on a raw trace before blaming the decoder.}
 \subhead{I$^2$C: addressed two-wire bus}
-\core{SDA/SCL open-drain, pull-ups. START: SDA falls with SCL high; STOP: rises. Receiver ACKs low on 9th clock. Address byte \code{(a << 1) | R/W}; API may take raw 7-bit $a$.}
-\core{Register read: START, address+W, register, repeated START, address+R, data; controller ACKs all but last, then NACK and STOP. Peripherals ACK write/address.}
+\p{SDA/SCL open-drain, pull-ups. START: SDA falls with SCL high; STOP: rises. Receiver ACKs low on 9th clock. Address byte \code{(a << 1) | R/W}; API may take raw 7-bit $a$.}
+\p{Register read: START, address+W, register, repeated START, address+R, data; controller ACKs all but last, then NACK and STOP. Peripherals ACK write/address.}
 \mainhead{Calculation checkpoints at 12 MHz}
 \p{CTC: /64, OCR=93 $\to 187\,500/94$ matches/s; toggle output $\approx997.3$ Hz, not 1.995 kHz.}
 \p{ADC: /128 gives 93.75 kHz ADC clock, about 7.21 ksample/s; not enough for a 4 kHz input.}
 \p{UART: UBRR=77 yields 9615.4 baud (normal); 8N1 at 9600 baud gives 960 bytes/s before gaps.}
 \end{minipage}
-\begin{tikzpicture}[remember picture,overlay]
-\node[anchor=south east,inner sep=0pt,xshift=-5mm,yshift=5mm] at (current page.south east) {%
-  \begin{minipage}{65mm}\raggedright
-  \textbf{Revision key}\par\vspace{1pt}
-  \noindent\begin{tabular}{@{}l@{\enspace}l@{}}
-  \keystripe & Core lecture or lab practice
-  \end{tabular}\par\vspace{1pt}
-  No verified paper for this module: \textit{Similar to previously examined
-  material} and solid past-paper shading are not assigned.
-  \end{minipage}};
-\end{tikzpicture}
 \end{document}
