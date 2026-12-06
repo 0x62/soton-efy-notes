@@ -37,6 +37,25 @@ jobs:
         run: |
           rm -rf .quartz/engine/content
           node .quartz/prepare.mjs
+      - name: Verify the editable revision source archive
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          root = Path("Attachments/Revision-Resources")
+          sources = root / "Source"
+          with ZipFile(root / "Revision-Sheet-LaTeX.zip") as archive:
+              expected = {path.name: path for path in sources.iterdir() if path.is_file()}
+              assert len([name for name in expected if name.endswith(".tex")]) == 4
+              assert set(archive.namelist()) == set(expected)
+              assert archive.testzip() is None
+              for name, path in expected.items():
+                  data = archive.read(name)
+                  assert data == path.read_bytes(), name
+                  if name.endswith(".tex"):
+                      assert b"MIT License" in data and b"Benedict Lewis (ben@bl.je)" in data, name
+          PYTHON
       - name: Install locked Quartz dependencies
         working-directory: .quartz/engine
         run: npm ci --no-audit --no-fund

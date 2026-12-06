@@ -3,7 +3,7 @@ title: "Revision"
 permalink: y1/revision
 ---
 
-Choose a module below. The practice bank contains 125 original exam-style questions with worked answers tucked under each question.
+Download [[Year 1/Revision/Resources|formula sheets and Anki decks]], or choose a module below. The practice bank contains 125 original exam-style questions with worked answers tucked under each question.
 
 | Module | Practice | Reference |
 | --- | --- | --- |

@@ -1,0 +1,353 @@
+% MIT License
+%
+% Copyright (c) 2026 Benedict Lewis (ben@bl.je)
+%
+% Permission is hereby granted, free of charge, to any person obtaining a copy
+% of this software and associated documentation files (the "Software"), to deal
+% in the Software without restriction, including without limitation the rights
+% to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+% copies of the Software, and to permit persons to whom the Software is
+% furnished to do so, subject to the following conditions:
+%
+% The above copyright notice and this permission notice shall be included in all
+% copies or substantial portions of the Software.
+%
+% THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+% IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+% FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+% AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+% LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+% OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+% SOFTWARE.
+%
+% Priority reference: Southampton ELEC1310W1 Semester 1 original 2024/25
+% (A1 g,h,i,j,k,l,m,n,o,p; B1--B6, B7--B10) and 2025/26 (A1--A5,
+% B1--B10). Derivatives/functions shaded solid where a specific sample
+% required them or a materially identical procedure. RMS and CR are supplied
+% in the newer sample; the notation is marked (given), not an instruction to
+% memorise. Stripes indicate similar material, not a forecast.
+% Editable source reconstructed from the 30 Nov revision using the earlier original .tex.
+\documentclass[a4paper]{article}
+\usepackage{fix-cm,amsmath,amssymb}
+\usepackage{xcolor,tikz}
+\usepackage[a4paper,margin=5mm]{geometry}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\setlength\tabcolsep{0pt}
+\newlength{\colwid}
+\setlength{\colwid}{65.75mm}
+\newcommand{\sectionlabel}[1]{\par\vspace{1.6pt}\textbf{#1}\par\nobreak\vspace{.5pt}\hrule height .28pt\vspace{1.5pt}}
+\newcommand{\rul}[1]{\noindent #1\par}
+\definecolor{revisionfill}{HTML}{EAEAEA}
+\definecolor{papersurface}{HTML}{FDFDFD}
+\definecolor{paperstroke}{HTML}{E3E3E3}
+\newsavebox{\prioritybox}
+\def\keyexam{e}
+\def\keylikely{l}
+% Draw explicit RGB strokes rather than an uncoloured PDF pattern.
+% Some viewers render the latter as black instead of inheriting its tint.
+\newcommand{\revisionshading}[2]{%
+  \tikz[inner sep=0pt,outer sep=0pt]{%
+    \path[use as bounding box] (0,0) rectangle (#1,#2);
+    \begin{pgfinterruptboundingbox}
+      \begin{scope}
+        \clip (0,0) rectangle (#1,#2);
+        \fill[papersurface] (0,0) rectangle (#1,#2);
+        \pgfmathtruncatemacro{\firstline}{-ceil((#2)/(5pt))}
+        \pgfmathtruncatemacro{\lastline}{floor((#1)/(5pt))}
+        \foreach \n in {\firstline,...,\lastline}{%
+          \draw[paperstroke,line width=.45pt]
+            ({\n*5pt},0) -- ({\n*5pt+#2},#2);
+        }
+      \end{scope}
+    \end{pgfinterruptboundingbox}
+  }%
+}
+\newcommand{\shadebox}[2]{%
+  \sbox{\prioritybox}{#2}%
+  \def\choice{#1}%
+  \ifx\choice\keyexam
+    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
+      \tikz[inner sep=0pt,outer sep=0pt]{\path[fill=revisionfill] (0,0) rectangle (\wd\prioritybox,\dimexpr\ht\prioritybox+\dp\prioritybox\relax);}}}%
+  \else\ifx\choice\keylikely
+    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
+      \revisionshading{\wd\prioritybox}{\dimexpr\ht\prioritybox+\dp\prioritybox\relax}}}%
+  \fi\fi
+  \usebox{\prioritybox}%
+}
+\newcommand{\priorityline}[2]{\noindent\shadebox{#1}{%
+  \parbox[t]{\linewidth}{\raggedright\hspace*{.55pt}\strut #2\strut}}\par}
+\newcommand{\likely}[1]{\priorityline{l}{#1}}
+\newcommand{\tested}[1]{\priorityline{e}{#1}}
+\newcommand{\shadepair}[5]{\shadebox{#1}{%
+    \makebox[#2][l]{\hspace{.55pt}\strut\makebox[#3][l]{#4}#5\strut}}}
+\newcommand{\dxrow}[6]{\shadepair{#1}{30.2mm}{13.1mm}{#2}{#3}%
+    &\shadepair{#4}{35.4mm}{14mm}{#5}{#6}}
+\newcommand{\ixrow}[6]{\shadepair{#1}{30.3mm}{15.5mm}{#2}{#3}%
+    &\shadepair{#4}{35.3mm}{14mm}{#5}{#6}}
+\newcommand{\txrow}[3]{\shadepair{#1}{64mm}{31mm}{#2}{#3}}
+\newcommand{\keychip}[1]{\raisebox{.2pt}{\shadebox{#1}{\rule[-1pt]{0pt}{5.9pt}\hspace{8mm}}}}
+\newcommand{\ruleblock}[4]{%
+  \shadebox{#1}{%
+    \parbox[t]{#2}{%
+      \raggedright\vspace*{.45pt}%
+      \hspace*{.7pt}\strut\textbf{#3}\par
+      \hspace*{.7pt}\strut #4\strut\par
+      \vspace*{.45pt}%
+    }%
+  }%
+}
+\begin{document}
+\fontsize{6.75}{7.4}\selectfont
+\renewcommand{\arraystretch}{.84}
+\noindent
+\begin{minipage}[t]{\colwid}\vspace{0pt}\raggedright
+\sectionlabel{Differentiation}
+\rul{\textit{$u=f(x)$ and $v=g(x)$; $u'=du/dx$. Trig uses radians.}}
+\tested{$(c)^\prime=0,\ (x)^\prime=1,\ (ax+b)^\prime=a$.}
+\rul{\textit{For each function of $u$, multiply the listed derivative by $u'$.}}
+\begin{tabular}[t]{@{}l@{}l@{}}
+\dxrow{n}{\textbf{Function}}{\textbf{Derivative}}{n}{\textbf{Function}}{\textbf{Derivative}}\\[.45pt]
+\dxrow{e}{$u^n$}{$nu^{n-1}$}{n}{$\sinh u$}{$\cosh u$}\\
+\dxrow{l}{$\sqrt{u}$}{$1/(2\sqrt{u})$}{n}{$\cosh u$}{$\sinh u$}\\
+\dxrow{e}{$1/u$}{$-1/u^2$}{n}{$\tanh u$}{$\operatorname{sech}^2u$}\\
+\dxrow{e}{$e^u$}{$e^u$}{n}{$\coth u$}{$-\operatorname{csch}^2u$}\\
+\dxrow{l}{$A^u$}{$A^u\ln A$}{n}{$\operatorname{sech}u$}{$-\operatorname{sech}u\tanh u$}\\
+\dxrow{e}{$\ln|u|$}{$1/u$}{n}{$\operatorname{csch}u$}{$-\operatorname{csch}u\coth u$}\\
+\dxrow{e}{$\log_A u$}{$1/(u\ln A)$}{n}{$\sinh^{-1}u$}{$1/\sqrt{1+u^2}$}\\
+\dxrow{e}{$\sin u$}{$\cos u$}{n}{$\cosh^{-1}u$}{$1/\sqrt{u^2-1}$}\\
+\dxrow{e}{$\cos u$}{$-\sin u$}{n}{$\tanh^{-1}u$}{$1/(1-u^2)$}\\
+\dxrow{l}{$\tan u$}{$\sec^2u$}{n}{$\sin^{-1}u$}{$1/\sqrt{1-u^2}$}\\
+\dxrow{n}{$\cot u$}{$-\csc^2u$}{n}{$\cos^{-1}u$}{$-1/\sqrt{1-u^2}$}\\
+\dxrow{n}{$\sec u$}{$\sec u\tan u$}{n}{$\tan^{-1}u$}{$1/(1+u^2)$}\\
+\dxrow{n}{$\csc u$}{$-\csc u\cot u$}{n}{$\cot^{-1}u$}{$-1/(1+u^2)$}\\
+\dxrow{n}{$\sec^{-1}u$}{$\tfrac{1}{|u|\sqrt{u^2-1}}$}{n}{$\csc^{-1}u$}{$-\tfrac{1}{|u|\sqrt{u^2-1}}$}
+\end{tabular}
+\rul{$\sin^{-1},\cos^{-1},\tanh^{-1}:\ |u|<1$;\quad $\cosh^{-1}:\ u>1$.}
+\rul{$\sec^{-1},\csc^{-1}:\ |u|>1$.}
+\tested{Linearity: $(cu+dv)'=cu'+dv'$.}
+\par\vspace{3pt}
+
+\begin{tabular}{@{}l@{\hspace{.05\linewidth}}l@{}}
+  \ruleblock{e}{.43\linewidth}{Chain}{$\displaystyle(g(u))'=g'(u)u'$} &
+  \ruleblock{e}{.52\linewidth}{Product}{$\displaystyle(uv)'=u'v+uv'$} \\[2pt]
+  \ruleblock{e}{.43\linewidth}{Quotient}{$\displaystyle\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$} &
+  \ruleblock{n}{.52\linewidth}{Inverse}{$\displaystyle(f^{-1})'(x)=\frac1{f'(f^{-1}(x))}$}
+\end{tabular}
+\rul{Quotient: $v\ne0$. Inverse: $f^{-1}$ exists, $f'\ne0$.}
+\rul{\textbf{Variable power}}
+\tested{$(u^v)'=u^v(v'\ln u+v\,u'/u)$ for $u>0$.}
+\sectionlabel{Differentiation methods}
+\likely{$f'(x)=\lim_{h\to0}[f(x+h)-f(x)]/h$}
+\tested{$y\ne0:\ (\ln|y|)'=y'/y$;\quad $f_x=\partial f/\partial x$.}
+\rul{$F(x,y)=0:\ dy/dx=-F_x/F_y$ if $F_y\ne0$.}
+\rul{$df/dt=f_x x'+f_y y'$ for $f(x(t),y(t))$.}
+\tested{Parametric: $\frac{dy}{dx}=\frac{y'}{x'},\quad\frac{d^2y}{dx^2}=\frac{y''x'-y'x''}{(x')^3}$.}
+\rul{Tangent at $a$: $y=f(a)+f'(a)(x-a)$; normal slope $=-1/f'(a)$.}
+\tested{If $f'=0$: $f''>0$ min; $f''<0$ max; $f''=0$ inconclusive.}
+\rul{Check endpoints and undefined $f'$; inflection: concavity flips.}
+\tested{Mean value: $f^\prime(c)=[f(b)-f(a)]/(b-a)$ for some $c\in(a,b)$; continuous on $[a,b]$, differentiable on $(a,b)$.}
+\rul{Newton: $x_{n+1}=x_n-f(x_n)/f'(x_n)$.}
+\sectionlabel{Integrals: algebra, logs, exponentials}
+\rul{\textit{$u=ax+b$, $a\ne0$. Integrate in $x$; add $+C$ to each result.}}
+\rul{$A>0$, $A\ne1$ for $A^u$ and $\log_A$; integrate on valid intervals.}
+\rul{Power and log-power rows: $n\ne-1$. $u^n\ln u$ needs $u>0$.}
+\begin{tabular}[t]{@{}l@{}l@{}}
+\ixrow{n}{\textbf{Integrand}}{\textbf{Integral}}{n}{\textbf{Integrand}}{\textbf{Integral}}\\[.45pt]
+\ixrow{e}{$k$}{$kx$}{l}{$\sqrt u$}{$2u^{3/2}/(3a)$}\\
+\ixrow{e}{$u^n$}{$\tfrac{u^{n+1}}{a(n+1)}$}{e}{$1/\sqrt u$}{$2\sqrt u/a$}\\
+\ixrow{e}{$1/u$}{$\ln|u|/a$}{l}{$1/u^2$}{$-1/(au)$}\\
+\ixrow{e}{$e^u$}{$e^u/a$}{e}{$A^u$}{$A^u/(a\ln A)$}
+\end{tabular}\par\vspace{2pt}
+\begin{tabular}[t]{@{}l@{}}
+\txrow{e}{$\ln|u|$}{$\tfrac{u\ln|u|-u}{a}$}\\
+\txrow{l}{$\log_A u$}{$\tfrac{u\ln u-u}{a\ln A}$}\\
+\txrow{l}{$\ln|u|/u$}{$\tfrac{(\ln|u|)^2}{2a}$}\\
+\txrow{n}{$(\ln|u|)^n/u$}{$\tfrac{(\ln|u|)^{n+1}}{a(n+1)}$}\\
+\txrow{l}{$1/(u\ln|u|)$}{$\tfrac{\ln|\ln|u||}{a}$}\\
+\txrow{e}{$u^n\ln u$}{$\tfrac{u^{n+1}}{a(n+1)}\bigl(\ln u-\tfrac{1}{n+1}\bigr)$}
+\end{tabular}
+\sectionlabel{Integrals: trigonometric}
+\rul{$a\ne0$. For the plain argument $x$, take $a=1$, $b=0$.}
+\begin{tabular}[t]{@{}l@{}}
+\txrow{n}{\textbf{Integrand}}{\textbf{Antiderivative (add $C$)}}\\[.45pt]
+\txrow{e}{$\sin(ax+b)$}{$-\cos(ax+b)/a$}\\
+\txrow{e}{$\cos(ax+b)$}{$\sin(ax+b)/a$}\\
+\txrow{e}{$\tan(ax+b)$}{$-\ln|\cos(ax+b)|/a$}\\
+\txrow{n}{$\cot(ax+b)$}{$\ln|\sin(ax+b)|/a$}\\
+\txrow{l}{$\sec^2(ax+b)$}{$\tan(ax+b)/a$}\\
+\txrow{n}{$\csc^2(ax+b)$}{$-\cot(ax+b)/a$}\\
+\txrow{n}{$\sec(ax+b)\tan(ax+b)$}{$\sec(ax+b)/a$}\\
+\txrow{n}{$\csc(ax+b)\cot(ax+b)$}{$-\csc(ax+b)/a$}\\
+\txrow{n}{$\sec(ax+b)$}{$\tfrac{\ln|\sec(ax+b)+\tan(ax+b)|}{a}$}\\
+\txrow{n}{$\csc(ax+b)$}{$\tfrac{\ln|\csc(ax+b)-\cot(ax+b)|}{a}$}\\
+\txrow{e}{$\sin^2(ax+b)$}{$\tfrac{x}{2}-\tfrac{\sin(2ax+2b)}{4a}$}\\
+\txrow{l}{$\cos^2(ax+b)$}{$\tfrac{x}{2}+\tfrac{\sin(2ax+2b)}{4a}$}\\
+\txrow{l}{$\sin(ax+b)\cos(ax+b)$}{$\sin^2(ax+b)/(2a)$}\\
+\txrow{n}{$\tan^2(ax+b)$}{$\tan(ax+b)/a-x$}\\
+\txrow{n}{$\cot^2(ax+b)$}{$-\cot(ax+b)/a-x$}
+\end{tabular}
+\par\vspace{2pt}
+\rul{$\int\sin x\,dx=-\cos x+C$;\quad $\int\sin(3x)\,dx=-\cos(3x)/3+C$.}
+\sectionlabel{Log and power identities}
+\likely{$\ln(ab)=\ln a+\ln b$; $\ln(a/b)=\ln a-\ln b$ ($a,b>0$).}
+\tested{$\ln(a^p)=p\ln a$; $\log_b a=\ln a/\ln b$ ($b>0$, $b\ne1$).}
+\likely{$a^xa^y=a^{x+y}$; $(a^x)^y=a^{xy}$; $a^{-x}=1/a^x$ ($a>0$).}
+\end{minipage}\hfill
+\begin{minipage}[t]{\colwid}\vspace{0pt}\raggedright
+\sectionlabel{Integrals: hyperbolic}
+\rul{\textit{$u=ax+b$, $a\ne0$; add $+C$ to each antiderivative.}}
+\begin{tabular}{@{}l@{\quad}l@{}}
+
+$\sinh u$ & $\cosh(u)/a$\\
+$\cosh u$ & $\sinh(u)/a$\\
+$\tanh u$ & $\ln(\cosh u)/a$\\
+$\coth u$ & $\ln\lvert\sinh u\rvert/a$\\
+$\operatorname{sech}^2u$ & $\tanh(u)/a$\\
+$\operatorname{csch}^2u$ & $-\coth(u)/a$\\
+$\operatorname{sech}u\,\tanh u$ & $-\operatorname{sech}(u)/a$\\
+$\operatorname{csch}u\,\coth u$ & $-\operatorname{csch}(u)/a$\\
+$\operatorname{sech}u$ & $\tan^{-1}(\sinh u)/a$\\
+$\operatorname{csch}u$ & $\ln\lvert\tanh(u/2)\rvert/a$\\
+\end{tabular}
+\sectionlabel{Integrals: quadratics and inverse functions}
+\rul{$c>0$; for reciprocal roots use $|u|<c$ or $|u|>c$ as appropriate.}
+\begin{tabular}{@{}l@{\quad}l@{}}
+
+$\frac{1}{c^2+u^2}$ & $\frac{1}{ac}\tan^{-1}(u/c)$\\
+$\frac{1}{\sqrt{c^2-u^2}}$ & $\frac{1}{a}\sin^{-1}(u/c)$\\
+$\frac{1}{\sqrt{c^2+u^2}}$ & $\sinh^{-1}(u/c)/a$\\
+$\frac{1}{\sqrt{u^2-c^2}}$ & $\ln|u+\sqrt{u^2-c^2}|/a$\\
+$\frac{1}{c^2-u^2}$ & $\ln|(c+u)/(c-u)|/(2ac)$\\
+$\frac{1}{u^2-c^2}$ & $\ln|(u-c)/(u+c)|/(2ac)$\\
+\multicolumn{2}{@{}l@{}}{$\sqrt{c^2-u^2}\ \mapsto\ \tfrac{u\sqrt{c^2-u^2}+c^2\sin^{-1}(u/c)}{2a}$}\\
+\multicolumn{2}{@{}l@{}}{$\sqrt{u^2+c^2}\ \mapsto\ \tfrac{u\sqrt{u^2+c^2}+c^2\sinh^{-1}(u/c)}{2a}$}\\
+\multicolumn{2}{@{}l@{}}{$\sqrt{u^2-c^2}\ \mapsto\ \tfrac{u\sqrt{u^2-c^2}-c^2\ln|u+\sqrt{u^2-c^2}|}{2a}$}\\
+$\sin^{-1} u$ & $\frac{u\sin^{-1} u+\sqrt{1-u^2}}a$\\
+$\cos^{-1} u$ & $\frac{u\cos^{-1} u-\sqrt{1-u^2}}a$\\
+$\tan^{-1} u$ & $\frac{u\tan^{-1} u-\frac12\ln(1+u^2)}a$\\
+\end{tabular}
+\sectionlabel{Integration methods}
+\tested{$u=g(x)$: $du=g'(x)dx$;\quad $\int g'/g\,dx=\ln|g|+C$.}
+\tested{$\int F(g(x))g'(x)\,dx=H(g(x))+C$ when $H'=F$.}
+\tested{$\int_p^q F(g(x))g'(x)\,dx=\int_{g(p)}^{g(q)}F(u)\,du$.}
+\tested{$\int u\,dv=uv-\int v\,du$; with bounds use $[uv]_p^q$.}
+\rul{For $\sqrt{c^2-u^2},\sqrt{c^2+u^2},\sqrt{u^2-c^2}$, substitute $u=c\sin\theta,$}
+\rul{$c\tan\theta,\ c\sec\theta$ respectively (last for $u\ge c$).}
+\rul{Rational: divide if needed. For repeated factors include}
+\rul{$\sum_{k=1}^m\frac{A_k}{(x-r)^k}$ or $\sum_{k=1}^m\frac{B_kx+C_k}{q(x)^k}$ for irreducible $q$.}
+\tested{Simple pole: coefficient of $1/(x-r)$ is $\lim_{x\to r}(x-r)R(x)$.}
+\rul{$Ax^2+Bx+C=A(x+B/(2A))^2+C-B^2/(4A)$.}
+\tested{$\int_p^q f(x)\,dx=F(q)-F(p)$ for $F'=f$.}
+\likely{$\frac{d}{dx}\int_{g(x)}^{h(x)}f(t)\,dt=f(h(x))h'(x)-f(g(x))g'(x)$.}
+\likely{On $[-L,L]$: odd integral $=0$; even $=2\int_0^L f\,dx$.}
+\tested{Improper: truncate at the singularity or infinity and take the limit. Split at interior singularities; each piece must converge.}
+\likely{$\int_1^\infty x^{-p}dx$: $p>1$;\quad $\int_0^1 x^{-p}dx$: $p<1$.}
+\tested{$h=(b-a)/N$;\quad $\int_a^b f\,dx=\lim_{N\to\infty}h\sum_i f(x_i^*)$.}
+\tested{Midpoints $x_i^*=a+(i+\frac12)h$, $i=0,\ldots,N-1$.}
+\likely{Trapezium: $h(\frac12f_0+f_1+\cdots+f_{N-1}+\frac12f_N)$.}
+\sectionlabel{Integral applications}
+\rul{$\bar f=\frac{1}{b-a}\int_a^b f\,dt$;\quad \shadebox{e}{\strut$f_{\rm rms}=\sqrt{\frac{1}{b-a}\int_a^b f^2\,dt}$} \textit{(given)}.}
+\tested{Use a full period; $T=1/f=2\pi/\omega$.}
+\likely{$D+A\sin(\omega t)$: RMS $=\sqrt{D^2+A^2/2}$.}
+\tested{Pure sine: RMS $=|A|/\sqrt 2$ over one period.}
+\tested{Levels $A,B$, high fraction $d$: RMS $=\sqrt{dA^2+(1-d)B^2}$.}
+\likely{Area $S=\int(f-g)dx$ ($f\ge g$); split when curves cross.}
+\rul{$\bar x=\int x(f-g)dx/S$;\quad $\bar y=\int(f^2-g^2)dx/(2S)$.}
+\rul{Washers: $V=\pi\int(R^2-r^2)dx$; shells: $V=2\pi\int rh\,dx$.}
+\rul{Causal convolution: $(f*g)(t)=\int_0^t f(\tau)g(t-\tau)d\tau$.}
+\tested{$F(x_0)=y_0,\ F'=f \ \Rightarrow\ F(x)=y_0+\int_{x_0}^x f(t)\,dt$.}
+\sectionlabel{Trigonometric identities}
+\rul{\shadebox{e}{\strut$\tan x=\sin x/\cos x$}; $\cot x=\cos x/\sin x$.}
+\rul{$\sec x=1/\cos x$; $\csc x=1/\sin x$; $\tan 2x=\frac{2\tan x}{1-\tan^2 x}$.}
+\rul{$\sin^2 x+\cos^2 x=1$; $\sec^2x=1+\tan^2x$; $\csc^2x=1+\cot^2x$.}
+\rul{$\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$.}
+\rul{$\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$.}
+\rul{$\sin 2x=2\sin x\cos x$;\quad $\cos 2x=\cos^2x-\sin^2x$.}
+\rul{\shadebox{e}{\strut$\sin^2x=(1-\cos2x)/2$}\quad\shadebox{l}{\strut$\cos^2x=(1+\cos2x)/2$.}}
+\rul{\shadebox{e}{\strut$\sin3x=3\sin x-4\sin^3x$}\quad$\cos3x=4\cos^3x-3\cos x$.}
+\rul{$\cosh x=(e^x+e^{-x})/2$;\quad $\sinh x=(e^x-e^{-x})/2$.}
+\rul{$\cosh^2 x-\sinh^2 x=1$;\quad $\tanh x=\sinh x/\cosh x$.}
+\sectionlabel{Geometric sums}
+\rul{$\sum_{k=0}^{N-1}ar^k=a(1-r^N)/(1-r)$, or $Na$ if $r=1$.}
+\rul{Infinite geometric sum $a/(1-r)$ for $|r|<1$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{\colwid}\vspace{0pt}\raggedright
+\sectionlabel{Limits and continuity}
+\rul{$x\to0:$ \shadebox{e}{\strut$\frac{\sin x}{x}\to 1$}\quad \shadebox{l}{\strut$\frac{1-\cos x}{x^2}\to\frac12$.}}
+\likely{$x\to0:\quad \frac{e^x-1}{x}\to 1,\quad \frac{\ln(1+x)}{x}\to 1$.}
+\tested{$x\to0^+:\ x^p\ln x\to0$ ($p>0$). Infinity: compare leading powers.}
+\tested{Continuity: $\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=f(a)$; differentiability: match slopes.}
+\likely{$0/0$: factor, rationalise or use series; L'H\^{o}pital if valid: $f'/g'$.}
+\sectionlabel{Complex numbers and functions}
+\rul{\textbf{Rectangular:} $z=x+jy$, where $x=\Re z$, $y=\Im z$.}
+\rul{\textbf{Polar:} $z=re^{j\theta}=r(\cos\theta+j\sin\theta)$.}
+\likely{Magnitude $r=\sqrt{x^2+y^2}$; angle $\theta=\operatorname{atan2}(y,x)$ ($z\ne0$).}
+\likely{$x=r\cos\theta,\ y=r\sin\theta$;\quad $|z|=r$.}
+\tested{$j^2=-1,\ 1/j=-j$;\quad $\bar z=x-jy$;\quad $z\bar z=|z|^2$.}
+\tested{$z_1/z_2=z_1\bar z_2/|z_2|^2$ for $z_2\ne0$.}
+\tested{$(re^{j\theta})^n=r^ne^{jn\theta}$; for $w^n=z\ne0$:}
+\tested{$w_k=r^{1/n}e^{j(\theta+2\pi k)/n}$,\quad $k=0,\ldots,n-1$.}
+\tested{$\log z=\ln r+j(\theta+2\pi k)$; principal $\theta\in(-\pi,\pi]$.}
+\rul{$\sin z=(e^{jz}-e^{-jz})/(2j)$;\quad $\cos z=(e^{jz}+e^{-jz})/2$.}
+\tested{$Az^2+Bz+C=0:\ z=(-B\pm\sqrt{B^2-4AC})/(2A)$.}
+\tested{Roots $\alpha\pm j\beta$:\quad $z^2-2\alpha z+\alpha^2+\beta^2$.}
+\tested{$|z-z_0|=r$: circle centred at $z_0$; $<$ inside; $\le$ includes edge.}
+\tested{Products: multiply magnitudes and add phases. For ratios, divide magnitudes and subtract phases.}
+\tested{$|a+j\omega|=\sqrt{a^2+\omega^2}$; phase $\tan^{-1}(\omega/a)$ if $a>0$.}
+\rul{\shadebox{e}{\strut$\arg(j\omega)=\pi/2$ for $\omega>0$}; $\lim_{x\to\infty}\tan^{-1}x=\pi/2$.}
+\tested{Phase limit can exist; phase at a pole is undefined.}
+\sectionlabel{Cauchy--Riemann}
+\tested{$f(x+jy)=u+jv$;\quad $u_x=v_y,\quad u_y=-v_x$ \textit{(given)}.}
+\likely{$f'=u_x+jv_x=v_y-ju_y$ where complex differentiable.}
+\tested{Continuous partials + both equalities on an open set: analytic.}
+\sectionlabel{First-order ODEs}
+\tested{$y'=g(x)h(y):\ \int dy/h(y)=\int g(x)dx+C$; test $h(y)=0$.}
+\tested{$y'+Py=Q:\ \mu=e^{\int P\,dx},\quad(\mu y)'=\mu Q$.}
+\tested{$y=(\int\mu Q\,dx+C)/\mu$; divide by coefficient of $y'$ first.}
+\tested{$M\,dx+N\,dy=0$: exact if $M_y=N_x$ (simply connected).}
+\likely{$F=\int M\,dx+g(y)$; use $F_y=N$; answer $F=C$.}
+\rul{$y'=F(y/x)$: $y=xv$ gives $xv'=F(v)-v$; test $F(v)=v$.}
+\tested{$y'+ky=b$: $y_\infty=b/k$; $y=y_\infty+(y_0-y_\infty)e^{-k(t-t_0)}$.}
+\tested{From zero to fraction $p$ of steady state: $-\ln(1-p)/k$, $k>0$.}
+\tested{Mixing: $y'=q_{\rm in}c_{\rm in}-q_{\rm out}y/V$; $V'=q_{\rm in}-q_{\rm out}$.}
+\rul{Euler: $x_{n+1}=x_n+h$;\quad $y_{n+1}=y_n+hf(x_n,y_n)$.}
+\sectionlabel{Second-order ODEs}
+\tested{$ay''+by'+cy=g$:\quad $ar^2+br+c=0$; $y=y_h+y_p$.}
+\tested{$r_1\ne r_2$ real: $y_h=C_1e^{r_1t}+C_2e^{r_2t}$.}
+\tested{Repeated $r$: $y_h=(C_1+C_2t)e^{rt}$.}
+\tested{$\alpha\pm j\beta$: $y_h=e^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t)$.}
+\rul{Trial for $e^{\lambda t}P_n(t)$: same exponential, general degree $n$.}
+\tested{For a sinusoid try sine and cosine. Multiply the trial by $t^m$ if its root has multiplicity $m$. Apply ICs to the full solution.}
+\tested{$my''+cy'+ky=F$: $\omega_0=\sqrt{k/m}$, $\zeta=c/(2\sqrt{km})$.}
+\rul{$\omega_d=\omega_0\sqrt{1-\zeta^2}$ ($0\le\zeta<1$).}
+\tested{$Lq''+Rq'+q/C=E(t)$, $i=q'$; LC: $\omega_0=1/\sqrt{LC}$.}
+\rul{Euler--Cauchy: $ax^2y''+bxy'+cy=0$; try $x^r$ ($x>0$).}
+\rul{$ar(r-1)+br+c=0$; repeated: add $x^r\ln x$;}
+\rul{complex: $x^\alpha[C_1\cos(\beta\ln x)+C_2\sin(\beta\ln x)]$.}
+\sectionlabel{Linear algebra}
+\tested{$(AB)_{ij}=\sum_k A_{ik}B_{kj}$; $Ax=\sum_i x_i a_i$ (columns $a_i$).}
+\tested{$[T]=[T(e_1)\ \cdots\ T(e_n)]$; coordinates: solve $[v_1\ \dots\ v_n]c=v$.}
+\rul{$A=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$:\quad \shadebox{e}{\strut$\det A=ad-bc$};\quad
+$A^{-1}=\frac{1}{ad-bc}\bigl(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\bigr)$.}
+\rul{$\det A=\sum_j a_{ij}C_{ij}$;\quad $C_{ij}=(-1)^{i+j}\det M_{ij}$.}
+\rul{$A^{-1}=C^\mathsf{T}/\det A$ or row-reduce $[A|I]\to[I|A^{-1}]$.}
+\tested{$\ker A$: solve $Ax=0$; one basis vector per free variable.}
+\tested{$\operatorname{im} A$: take pivot columns from the original $A$.}
+\likely{$\operatorname{rank}A=\#\text{pivots}$;\quad $\dim\ker A=n-\operatorname{rank}A$.}
+\tested{Basis = independent + spanning. Injective iff $\ker A=\{0\}$;}
+\rul{onto $\mathbb R^m$ iff rank $=m$. $\ker A\cap\ker B=\ker\bigl[\begin{smallmatrix}A\\B\end{smallmatrix}\bigr]$.}
+\likely{$Ax=b$: $[0\;\cdots\;0\mid c\ne0]$ inconsistent. If consistent:}
+\tested{free variables $\Rightarrow$ infinitely many solutions; otherwise unique.}
+\end{minipage}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south east,inner sep=0pt,xshift=-5mm,yshift=5mm] at (current page.south east) {%
+  \begin{minipage}{64mm}\raggedright
+    \textbf{Revision key}\par\vspace{1pt}
+    \noindent\begin{tabular}{@{}l@{\enspace}l@{}}\keychip{e} & Tested in a 2024/25 or 2025/26 paper\\
+    \keychip{l} & Similar to previously examined material\end{tabular}\par
+    \vspace{1pt}\textit{(given)} means the paper printed the formula.
+  \end{minipage}};
+\end{tikzpicture}
+\end{document}
