@@ -1,0 +1,485 @@
+% MIT License
+%
+% Copyright (c) 2026 Benedict Lewis (ben@bl.je)
+%
+% Permission is hereby granted, free of charge, to any person obtaining a copy
+% of this software and associated documentation files (the "Software"), to deal
+% in the Software without restriction, including without limitation the rights
+% to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+% copies of the Software, and to permit persons to whom the Software is
+% furnished to do so, subject to the following conditions:
+%
+% The above copyright notice and this permission notice shall be included in all
+% copies or substantial portions of the Software.
+%
+% THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+% IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+% FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+% AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+% LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+% OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+% SOFTWARE.
+%
+% Evidence for solid shading: originals ELEC1313W1 2024/25 Q1--7 and
+% 2025/26 Q1--7, downloaded from the module's Moodle exam folder.
+% 24/25 Q1 Boolean simplification; Q2 truth/minterms/K-map/NAND; Q3
+% predicate design and prime/essential groups; Q4 ASM to state table; Q5
+% HDL controller with async active-low reset + testbench; Q6 radix/adder/
+% rising-edge samples; Q7 prose to ASM and flop count.
+% 25/26 Q1 De Morgan/SOP to POS; Q2 odd-number predicate and parity; Q3
+% truth/minterms/K-map/SOP/OR+NOT; Q4 Mealy, state table, SOP and max clock;
+% Q5 HDL controller + testbench; Q6 conversion, arithmetic/overflow, and
+% shift-register multiply; Q7 prose to ASM and flop count.
+% Stripes denote similar methods/extensions, not claims of direct current
+% testing: among them legacy ELEC1202 2020/21 Q2--4, Q6 and 2022/23 Q4,
+% 2023/24 Q7/Q9; current K-map, timing and HDL methods also have nearby
+% syllabus extensions. Original /workspace files are not needed to compile.
+% Editable reconstruction of the delivered 30 November Digital Systems A4.
+% Build twice with pdflatex to place the page-corner key.
+\documentclass[a4paper]{article}
+\usepackage{fix-cm,amsmath,amssymb,array,xcolor}
+\usepackage[a4paper,left=5mm,right=5mm,top=8.5mm,bottom=5mm]{geometry}
+\usepackage{fancyvrb,tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newlength{\colwid}
+\setlength{\colwid}{64.8mm}
+\newcommand{\sectionline}[1]{\par\addvspace{2.2pt}\textbf{\fontsize{8.4}{9.4}\selectfont #1}\par\nobreak\vspace{.35pt}\hrule height .35pt\vspace{.55pt}}
+\newcommand{\subline}[1]{\par\addvspace{2pt}\textbf{#1}\par\nobreak}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\fx}[1]{\ensuremath{\overline{#1}}}
+\DefineVerbatimEnvironment{HDL}{Verbatim}{fontfamily=tt,formatcom=\fontsize{6.25}{7.45}\selectfont}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{.95}
+\definecolor{revisionfill}{HTML}{EAEAEA}
+\definecolor{papersurface}{HTML}{FDFDFD}
+\definecolor{paperstroke}{HTML}{E3E3E3}
+\newsavebox{\prioritybox}
+\def\keyexam{e}
+\def\keylikely{l}
+% Draw explicit RGB strokes rather than an uncoloured PDF pattern.
+% Some viewers render the latter as black instead of inheriting its tint.
+\newcommand{\revisionshading}[2]{%
+  \tikz[inner sep=0pt,outer sep=0pt]{%
+    \path[use as bounding box] (0,0) rectangle (#1,#2);
+    \begin{pgfinterruptboundingbox}
+      \begin{scope}
+        \clip (0,0) rectangle (#1,#2);
+        \fill[papersurface] (0,0) rectangle (#1,#2);
+        \pgfmathtruncatemacro{\firstline}{-ceil((#2)/(5pt))}
+        \pgfmathtruncatemacro{\lastline}{floor((#1)/(5pt))}
+        \foreach \n in {\firstline,...,\lastline}{%
+          \draw[paperstroke,line width=.45pt]
+            ({\n*5pt},0) -- ({\n*5pt+#2},#2);
+        }
+      \end{scope}
+    \end{pgfinterruptboundingbox}
+  }%
+}
+\newcommand{\shadebox}[2]{%
+  \sbox{\prioritybox}{#2}%
+  \def\choice{#1}%
+  \ifx\choice\keyexam
+    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
+      \tikz[inner sep=0pt,outer sep=0pt]{\path[fill=revisionfill] (0,0) rectangle (\wd\prioritybox,\dimexpr\ht\prioritybox+\dp\prioritybox\relax);}}}%
+  \else\ifx\choice\keylikely
+    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
+      \revisionshading{\wd\prioritybox}{\dimexpr\ht\prioritybox+\dp\prioritybox\relax}}}%
+  \fi\fi
+  \usebox{\prioritybox}%
+}
+\newcommand{\priorityline}[2]{\noindent\shadebox{#1}{%
+  \parbox[t]{\linewidth}{\raggedright\hspace*{.55pt}\strut #2\strut}}\par}
+\newcommand{\likely}[1]{\priorityline{l}{#1}}
+\newcommand{\tested}[1]{\priorityline{e}{#1}}
+\newcommand{\keychip}[1]{\raisebox{.2pt}{\shadebox{#1}{\rule[-1pt]{0pt}{5.9pt}\hspace{8mm}}}}
+
+\newsavebox{\revisionbody}
+\newenvironment{priorityblock}[1]{%
+  \par\def\bandlevel{#1}%
+  \begin{lrbox}{\revisionbody}\begin{minipage}{\linewidth}\raggedright
+}{%
+  \end{minipage}\end{lrbox}%
+  \noindent\edef\bandcall{\noexpand\shadebox{\bandlevel}}%
+  \bandcall{\usebox{\revisionbody}}\par
+}
+\begin{document}
+\fontsize{7.55}{8.8}\selectfont
+\noindent
+\begin{minipage}[t]{\colwid}
+\vspace{0pt}\raggedright
+\sectionline{Boolean algebra}
+Juxtaposition = AND; $+$ = OR; overbar = NOT.
+Unless bracketed: NOT, AND, then OR.
+
+\subline{De Morgan}
+\begin{priorityblock}{e}
+$\overline{AB}=\bar A+\bar B,\qquad\overline{A+B}=\bar A\bar B$.\\
+Only OR/NOT: $AB=\overline{\bar A+\bar B}$. Negate twice to change gate families.
+\end{priorityblock}
+
+\subline{Simplification}
+\begin{priorityblock}{e}
+$A+AB=A$, $A(A+B)=A$, $A+\bar AB=A+B$.\\
+$AB+A\bar B=A$; $A+\bar A=1$; $A\bar A=0$;\\
+$A+A=AA=A$.\\
+$A(B+C)=AB+AC$;\\
+$A+BC=(A+B)(A+C)$.\\
+$A\oplus B=\bar AB+A\bar B$; $\overline{A\oplus B}=AB+\overline{A+B}$.
+Chained XOR is 1 for an odd count of ones.
+\end{priorityblock}
+
+\subline{SOP to POS}
+\begin{priorityblock}{e}
+$AB+CD=(A+C)(A+D)(B+C)(B+D)$. Or find an SOP for $\bar F$ and complement using De Morgan.
+\end{priorityblock}
+
+\sectionline{Truth tables and K-maps}
+\begin{priorityblock}{e}
+List $2^n$ rows in binary order (first input is MSB unless stated). Odd unsigned number $\Leftrightarrow$ LSB is 1.\\
+\textbf{Minterm:} AND all inputs, bar the 0 bits. Include terms from $F=1$ rows.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+\textbf{Maxterm:} OR all inputs, bar the 1 bits. Include terms from $F=0$ rows.\\
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+For $ABC=101$: $m_5=A\bar BC$.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+$M_5=(\bar A+B+\bar C)$.\\
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+For $ABCD$, $m=8A+4B+2C+D$. Each K-map axis uses Gray order $00,01,11,10$.\\
+Adjacent cells differ by one bit; both edges wrap, no diagonals.\\
+\textbf{Group:} rectangles of sizes $1,2,4,8,16$. Overlap if useful.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+$X$ can join a group but need not be covered.
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+\textbf{SOP:} group 1s; keep fixed bits (bar 0), AND within, OR across groups.\\
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+\textbf{POS:} group 0s; keep fixed bits (bar 1), OR within, AND across groups.\\
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+\textbf{Prime:} maximal group. \textbf{Essential:} uniquely covers a required cell. Pick essentials; cover the rest with fewest terms, then fewest literals.
+\end{priorityblock}
+
+\subline{Wraparound example: \normalfont $F=\sum m(0,2,8,10)$}
+\begin{priorityblock}{e}
+{\setlength{\tabcolsep}{3.3pt}%
+\begin{tabular}{@{}c|cccc@{}}
+$CD\backslash AB$ & 00 & 01 & 11 & 10\\\hline
+00 & \fcolorbox{black!16}{black!16}{\strut 1} & 0 & 0 & \fcolorbox{black!16}{black!16}{\strut 1}\\
+01 & 0 & 0 & 0 & 0\\
+11 & 0 & 0 & 0 & 0\\
+10 & \fcolorbox{black!16}{black!16}{\strut 1} & 0 & 0 & \fcolorbox{black!16}{black!16}{\strut 1}
+\end{tabular}}\par
+All four corners group: $A,C$ vary; $B=D=0$. Thus $F=\bar B\bar D$.
+\end{priorityblock}
+
+\subline{NAND-only / NOR-only}
+\begin{priorityblock}{e}
+$P_1+P_2=\overline{\bar P_1\bar P_2}$: NAND each product, then NAND the outputs.
+Tie inputs for NOT.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+POS gives NOR--NOR by duality.
+\end{priorityblock}
+
+\sectionline{Combinational blocks}
+\begin{priorityblock}{l}
+2:1 MUX: $Y=\bar S D_0+SD_1$.
+Decoder selects one output per input code. Active-low output is inverted.
+\end{priorityblock}
+
+Encoder maps one-hot to binary; priority encoder handles multiple asserted inputs.
+
+\sectionline{Number systems and arithmetic}
+\begin{priorityblock}{e}
+$(d_n\ldots d_0)_b=\sum d_i b^i$ with $0\le d_i<b$.
+Unknown base: expand, solve, check $b$ is larger than every digit.
+Read waveform values at specified clock edges. Hex: groups of 4 binary bits.\\
+$n$ bits unsigned: $0$ to $2^n-1$. Two's complement: $-2^{n-1}$ to $2^{n-1}-1$; MSB weight $-2^{n-1}$.
+Negate: invert, add 1, truncate. Sign-extend with MSB; zero-extend unsigned.
+\end{priorityblock}
+
+\subline{Half adder / full adder}
+\begin{priorityblock}{e}
+HA: $S=A\oplus B$, $C=AB$.
+FA: $P=A\oplus B$, $S=P\oplus C_{\mathrm{in}}$, $C_{\mathrm{out}}=AB+PC_{\mathrm{in}}$.\\
+Ripple: $C_{\mathrm{out}}$ feeds next higher bit. Label the inputs, carries and sums.
+\end{priorityblock}
+
+\subline{Subtraction and overflow}
+\begin{priorityblock}{l}
+XOR each $B_i$ with SUB; $C_0=\text{SUB}$. SUB=1 gives $A+\bar B+1=A-B$.\\
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+Unsigned add: $C_n=1$ is overflow.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+Unsigned subtract: $C_n=0$ is borrow.
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+Signed add/subtract: $V=C_{n-1}\oplus C_n$. Signed add: equal input signs and opposite result sign mean overflow.
+\end{priorityblock}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{\colwid}
+\vspace{0pt}\raggedright
+\sectionline{Storage, shifts and counters}
+\begin{priorityblock}{l}
+Latch: follows D while enabled.
+\end{priorityblock}
+
+\begin{priorityblock}{e}
+D flip-flop: $Q^+=D$ only on active edge, otherwise hold.\\
+Asynchronous reset acts immediately; synchronous reset only on the edge.\\
+\end{priorityblock}
+
+JK: 00 hold, 01 clear, 10 set, 11 toggle. T: $Q^+=Q\oplus T$.
+D with enable: $D=E\cdot\mathrm{new}+\bar EQ$.
+
+\subline{Shift register}
+\begin{priorityblock}{e}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.55pt,
+    stage/.style={draw,minimum width=9mm,minimum height=6.1mm,inner sep=0pt}]
+\node[stage] (q0) at (17,0) {$Q_0$};
+\node[stage] (q1) at (32,0) {$Q_1$};
+\node[stage] (q2) at (47,0) {$Q_2$};
+\node (zero) at (1.5,0) {$0$};
+\node (out) at (61,0) {out};
+\draw[->] (zero.east)--(q0.west);
+\draw[->] (q0.east)--(q1.west);
+\draw[->] (q1.east)--(q2.west);
+\draw[->] (q2.east)--(out.west);
+\node at (5,-5.4) {clk};
+\draw (9,-5.4)--(46,-5.4);
+\foreach \x in {16,31,46}{
+  \draw (\x,-5.4)--(\x,-3.05);
+  \draw (\x-1.45,-3.05)--(\x,-1.92)--(\x+1.45,-3.05);}
+\end{tikzpicture}\par
+Left shift: $Q_2Q_1Q_0\gets Q_1Q_00$; e.g.\ $010\to100$ ($2\to4$).
+All stages sample old values on the same edge.
+Shift left $k$: $\times2^k$ if representable.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+Logical right fills 0; arithmetic right copies sign.
+\end{priorityblock}
+
+\subline{Counters}
+\begin{priorityblock}{l}
+Mod-$N$: $\lceil\log_2N\rceil$ bits, count 0 to $N-1$, then wrap.
+Design other sequences with a state table; choose recovery for unused states if required.\\
+Synchronous: shared clock. Ripple: stages clock one another, accumulating delay; decoded outputs can glitch.
+Binary to Gray: $g=b\oplus(b\gg1)$.
+\end{priorityblock}
+
+\sectionline{Timing and maximum clock}
+\begin{priorityblock}{e}
+Setup: D stable before capture edge.
+Clock-to-Q: delay from launch edge to Q.\\
+$T_{\min}=t_{\mathrm{CQ,max}}+t_{\mathrm{logic,max}}+t_{\mathrm{setup}}$.\\
+$f_{\max}=1/T_{\min}$; zero skew assumed.
+Count gates on the longest register-to-register path, not total gates.
+NOT--AND--OR is 3 delays only if a complemented input is on that path.\\
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+Hold: D stable after the edge. $t_{\mathrm{CQ,min}}+t_{\mathrm{logic,min}}\ge t_{\mathrm{hold}}$ (zero skew).
+Slower clock does not fix hold. Timing violations can cause metastability.
+\end{priorityblock}
+
+\subline{Worked timing}
+\begin{priorityblock}{e}
+$t_{\mathrm{CQ}}=15$ ns, $t_{\mathrm{setup}}=30$ ns, longest path 3 gates at 25 ns each:
+$T_{\min}=120$ ns; $f_{\max}=8.33$ MHz.
+If 2 gates instead: 95 ns, 10.53 MHz.
+\end{priorityblock}
+
+\sectionline{ASM charts and state tables}
+\begin{priorityblock}{e}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,line width=.55pt,every node/.style={inner sep=1pt}]
+\node[draw,align=center,minimum width=14mm] (w) at (7.1,0) {WAIT [00]\\READY};
+\node[draw,diamond,aspect=1.9,inner sep=.9pt] (s) at (25,0) {START};
+\node[draw,rounded corners=1.5pt,minimum width=8.8mm] (a) at (41,0) {ACK};
+\node[draw,minimum width=12.6mm] (r) at (55,0) {RUN [01]};
+\draw[->] (w.east)--(s.west);
+\draw[->] (s.east)--node[above]{1}(a.west);
+\draw[->] (a.east)--(r.west);
+\draw[->] (s.south)--(25,-7.4)--node[below]{0}(7.1,-7.4)--(w.south);
+\end{tikzpicture}\par
+Rectangle: state and unconditional outputs.
+Diamond: test input. Rounded box: conditional output.
+Follow a path until the next state rectangle; that transition takes one edge.\\
+\textbf{Moore:} output depends only on state (READY).
+\textbf{Mealy:} output also depends on inputs (ACK).
+Input-dependent next state alone does not make it Mealy.
+\end{priorityblock}
+
+\subline{Read the WAIT block above}
+\begin{priorityblock}{e}
+\begin{tabular}{@{}cc|ccc@{}}
+$Q_1Q_0$ & START & $Q_1^+Q_0^+$ & READY & ACK\\\hline
+00&0&00&1&0\\
+00&1&01&1&1
+\end{tabular}\par
+The diagram shows WAIT only; the code also includes RUN with STOP returning to WAIT.
+\end{priorityblock}
+
+\subline{From prose to hardware}
+\begin{priorityblock}{e}
+1. Choose states that remember what matters, reset state and codes. List outputs and branch on inputs; resolve simultaneous-input priorities.\\
+2. Table: present bits $Q$, inputs $X$, next bits $Q^+$, outputs.
+Trace both branches. An untested input on a path can take either value; expand both for a K-map.\\
+3. One K-map per next-state bit and per output. With D flops, $D_i=Q_i^+$.
+Binary encoding needs $\lceil\log_2N\rceil$ flops for $N$ states.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+One-hot needs $N$ flops.\\
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+4. Include reset, self-loops, unlisted input cases and unused states.
+Only mark states as don't-care if permitted.
+\end{priorityblock}
+
+\subline{Controller-design checks}
+\begin{priorityblock}{e}
+If an output must remain active after its trigger is released, remember it in a state.
+If response is conditional in the current cycle, use a Mealy output rather than an extra state.\\
+For two inputs, check all four combinations, including both asserted.
+In an ASM, test the higher-priority input first.\\
+Either is $A+B$, not XOR. Neither is $\overline{A+B}$; both is $AB$.
+\end{priorityblock}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{\colwid}
+\vspace{0pt}\raggedright
+\sectionline{SystemVerilog: synthesis}
+\begin{priorityblock}{l}
+\code{assign}: continuous equation. \code{always\_comb}: blocking \code{=}; assign every output on every path or infer a latch.
+\code{always\_ff}: nonblocking \code{<=}; registers sample old values together.
+One driver per signal.\\
+\code{logic [3:0] a;} 4 bits. \code{4'b1011}, \code{4'hB}. \code{a[3:2]} slice;\\
+\verb|{a,b}| concatenate; \verb|{4{a[3]}}| replicate.
+\verb|&| \verb+|+ \verb|^| \verb|~| bitwise;
+\verb|&&| \verb+||+ \verb|!| logical; \verb|^a| reduction XOR.\\
+Widen for carry: \code{assign}\\
+\verb|{c,y}={1'b0,a}+{1'b0,b};| \verb|>>>| sign-fills only with signed left operand.
+\end{priorityblock}
+
+\subline{FSM: asynchronous active-low reset}
+\begin{priorityblock}{e}
+\begin{HDL}
+module ctl(input logic clk, rst_n, start, stop,
+           output logic ready, ack);
+  typedef enum logic [1:0]
+      {WAIT=2'b00, RUN=2'b01} state_t;
+  state_t q, d;
+  always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) q <= WAIT;
+    else        q <= d;
+
+  always_comb begin
+    d = q; ready = 0; ack = 0;
+    case (q)
+      WAIT: begin
+        ready = 1;
+        if (start) begin d = RUN; ack = 1; end
+      end
+      RUN: if (stop) d = WAIT;
+      default: d = WAIT;
+    endcase
+  end
+endmodule
+\end{HDL}
+
+Match given state codes. \code{d=q} holds.
+Default outputs low, then assert in appropriate states or branches.
+\end{priorityblock}
+
+\begin{priorityblock}{l}
+Synchronous reset: remove \code{or negedge rst\_n}.
+\end{priorityblock}
+\subline{Testbench: check hold and transition paths}
+\begin{priorityblock}{e}
+\begin{HDL}
+module tb;
+  timeunit 1ns; timeprecision 1ps;
+  logic clk=0, rst_n=1, start=0, stop=0;
+  logic ready, ack;
+  ctl dut(.clk(clk), .rst_n(rst_n),
+          .start(start), .stop(stop),
+          .ready(ready), .ack(ack));
+  always #5 clk = ~clk;
+  initial begin
+    #1 rst_n=0;
+    #1; if (ready !== 1'b1) $fatal; // before clk
+    @(negedge clk); rst_n=1;
+    @(posedge clk); #1;
+    if ({ready,ack} !== 2'b10) $fatal;
+    @(negedge clk); start=1;
+    #1; if (ack !== 1'b1) $fatal; // Mealy
+    @(posedge clk); #1;
+    if ({ready,ack} !== 2'b00) $fatal;
+    @(negedge clk); start=0; stop=1;
+    @(posedge clk); #1;
+    if ({ready,ack} !== 2'b10) $fatal;
+    $finish;
+  end
+endmodule
+\end{HDL}
+Drive away from sample edge, check after signals settle.
+\verb|!==| catches X/Z.
+Check reset, hold and each chosen branch and its outputs.
+\end{priorityblock}
+
+\subline{Common combinational patterns}
+\begin{priorityblock}{l}
+MUX: \verb|assign y = sel ? b : a;|\\
+Decoder: \verb|assign y = 4'b0001 << sel;| (2-bit sel).\\
+A \code{case} in \code{always\_comb} needs defaults for outputs it might not assign.
+A \code{case} in \code{always\_ff} can omit an assignment to hold a register.
+\end{priorityblock}
+
+\sectionline{Datapath and implementation}
+Datapath: registers, ALU, muxes, buses.
+Control decodes state/opcode/flags into enables, mux selects, ALU operation and memory write enable.
+PC addresses instruction memory.
+Decode, execute ALU/load/store; update flags and registers if enabled.
+D11: BNE branches if zero flag clear.\\
+D11: write 30 updates RAM and display; read 30 returns RAM.
+Address 31 reads sampled switches rather than RAM via a mux.\\
+FPGA: LUTs for combinational logic, flip-flops for state.
+CMOS: NAND uses series nMOS / parallel pMOS; NOR uses parallel nMOS / series pMOS.
+\end{minipage}
+\begin{tikzpicture}[remember picture,overlay]
+\fontsize{6.75}{7.4}\selectfont
+\node[anchor=south east,inner sep=0pt,xshift=-5mm,yshift=5mm] at (current page.south east) {%
+  \begin{minipage}{64mm}\raggedright
+    \textbf{Revision key}\par\vspace{1pt}
+    \noindent\begin{tabular}{@{}l@{\enspace}l@{}}\keychip{e} & Tested in a 2024/25 or 2025/26 paper\\
+    \keychip{l} & Similar to previously examined material\end{tabular}\par
+    \vspace{1pt}\textit{Stripes include older ELEC1202 analogues.}
+  \end{minipage}};
+\end{tikzpicture}
+\end{document}

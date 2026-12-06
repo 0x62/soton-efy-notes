@@ -1,0 +1,268 @@
+% MIT License
+%
+% Copyright (c) 2026 Benedict Lewis (ben@bl.je)
+%
+% Permission is hereby granted, free of charge, to any person obtaining a copy
+% of this software and associated documentation files (the "Software"), to deal
+% in the Software without restriction, including without limitation the rights
+% to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+% copies of the Software, and to permit persons to whom the Software is
+% furnished to do so, subject to the following conditions:
+%
+% The above copyright notice and this permission notice shall be included in all
+% copies or substantial portions of the Software.
+%
+% THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+% IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+% FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+% AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+% LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+% OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+% SOFTWARE.
+%
+% Priority sources: University of Southampton ELEC1200W1 legacy Semester 1
+% papers 2019/20, 2021/22, and 2022/23. These are NOT ELEC1311 papers.
+% Solid marks equations directly used by the legacy question type:
+% element laws/DC A1--A3 (2019/20), A1/A3/A4 (2021/22), A1/A2 (2022/23);
+% switching B1--B2 (all); phasor and impedance A5/A6/B3 (2019/20),
+% A5/A6/B4 (2021/22), A4/A5/B4 (2022/23); complex division and gain
+% A5/A8 (2019/20); terminal model and DC matching A3/A7 (2019/20);
+% AC power B4 (2019/20), B3 (2021/22 and 2022/23); conjugate
+% matching A7 (2021/22) and A6 (2022/23); source-free LC A4/A2/A3
+% respectively; series resonance A9/A8/A7 and B5 in all three;
+% three-phase star connections A10 (2019/20), A9--A10 (2021/22),
+% A8 (2022/23); power and feeder/PF questions B6 in all three.
+% Stripes mark closely related methods or variants, not evidence of appearance
+% or an exam forecast. Diodes and coupled inductors had no sufficiently close
+% question in the three source papers, so are unshaded rather than excluded.
+% Editable source reconstructed from the 30 Nov revision using the earlier original .tex.
+\documentclass[a4paper]{article}
+\usepackage{fix-cm,amsmath,amssymb,xcolor,tikz}
+\usepackage[a4paper,margin=5mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\newlength{\colwid}
+\setlength{\colwid}{65.5mm}
+\newcommand{\sect}[1]{\par\vspace{4pt}\textbf{#1}\par\nobreak\vspace{.8pt}\hrule height .28pt\vspace{2pt}}
+\newcommand{\rul}[1]{\noindent #1\par\vspace{.7pt}}
+\newcommand{\eq}[1]{\rul{\(\displaystyle #1\)}}
+\newcommand{\pair}[2]{\rul{\makebox[.49\linewidth][l]{#1}#2}}
+\newcommand{\Rt}{R_{\rm th}}
+\newcommand{\Vt}{V_{\rm th}}
+\newcommand{\Zt}{Z_{\rm th}}
+\newcommand{\Rs}{R_{\rm seen}}
+\definecolor{revisionfill}{HTML}{EAEAEA}
+\definecolor{papersurface}{HTML}{FDFDFD}
+\definecolor{paperstroke}{HTML}{E3E3E3}
+\newsavebox{\prioritybox}
+\def\keyexam{e}
+\def\keylikely{l}
+% Draw explicit RGB strokes rather than an uncoloured PDF pattern.
+% Some viewers render the latter as black instead of inheriting its tint.
+\newcommand{\revisionshading}[2]{%
+  \tikz[inner sep=0pt,outer sep=0pt]{%
+    \path[use as bounding box] (0,0) rectangle (#1,#2);
+    \begin{pgfinterruptboundingbox}
+      \begin{scope}
+        \clip (0,0) rectangle (#1,#2);
+        \fill[papersurface] (0,0) rectangle (#1,#2);
+        \pgfmathtruncatemacro{\firstline}{-ceil((#2)/(5pt))}
+        \pgfmathtruncatemacro{\lastline}{floor((#1)/(5pt))}
+        \foreach \n in {\firstline,...,\lastline}{%
+          \draw[paperstroke,line width=.45pt]
+            ({\n*5pt},0) -- ({\n*5pt+#2},#2);
+        }
+      \end{scope}
+    \end{pgfinterruptboundingbox}
+  }%
+}
+\newcommand{\shadebox}[2]{%
+  \sbox{\prioritybox}{#2}%
+  \def\choice{#1}%
+  \ifx\choice\keyexam
+    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
+      \tikz[inner sep=0pt,outer sep=0pt]{\path[fill=revisionfill] (0,0) rectangle (\wd\prioritybox,\dimexpr\ht\prioritybox+\dp\prioritybox\relax);}}}%
+  \else\ifx\choice\keylikely
+    \rlap{\raisebox{-\dp\prioritybox}[0pt][0pt]{%
+      \revisionshading{\wd\prioritybox}{\dimexpr\ht\prioritybox+\dp\prioritybox\relax}}}%
+  \fi\fi
+  \usebox{\prioritybox}%
+}
+\newcommand{\priorityline}[2]{\noindent\shadebox{#1}{%
+  \parbox[t]{\linewidth}{\raggedright\hspace*{.55pt}\strut #2\strut}}\par\vspace{.5pt}}
+\newcommand{\likely}[1]{\priorityline{l}{#1}}
+\newcommand{\tested}[1]{\priorityline{e}{#1}}
+\newcommand{\keychip}[1]{\raisebox{.2pt}{\shadebox{#1}{\rule[-1pt]{0pt}{5.9pt}\hspace{8mm}}}}
+
+\newcommand{\teste}[1]{\tested{\(\displaystyle #1\)}}
+\newcommand{\likelye}[1]{\likely{\(\displaystyle #1\)}}
+\newcommand{\pairshade}[4]{%
+  \noindent\shadebox{#1}{\makebox[.49\linewidth][l]{\hspace*{.55pt}\strut#2}}%
+  \shadebox{#3}{\makebox[.51\linewidth][l]{\hspace*{.55pt}\strut#4}}\par\vspace{.5pt}}
+\newcommand{\cellshade}[3]{\shadebox{#1}{\makebox[#2][l]{\hspace{.55pt}\strut#3}}}
+\begin{document}
+\fontsize{7.35}{8.85}\selectfont
+\renewcommand{\arraystretch}{1.17}
+\noindent
+\begin{minipage}[t]{\colwid}\vspace{0pt}\raggedright
+\sect{Elements and DC networks}
+\tested{Passive sign convention: current enters the $+$ terminal. Positive power is absorbed.}
+\pairshade{e}{$i=dq/dt$}{n}{$v=dW/dq$}
+\pairshade{e}{$p=vi$}{l}{$\Delta W=\int_{t_0}^t p(u)\,du$}
+\pairshade{e}{$v_R=Ri$}{n}{$R=\rho\ell/A$}
+\pairshade{e}{$p_R=i^2R$}{e}{$p_R=v_R^2/R$}
+\pairshade{e}{$q=Cv_C$}{e}{$i_C=C\,dv_C/dt$}
+\pairshade{e}{$W_C=Cv_C^2/2$}{e}{$W_L=Li_L^2/2$}
+\pairshade{e}{$v_L=L\,di_L/dt$}{e}{$\Delta q=\int_{t_0}^t i(u)\,du$}
+\teste{v_C(t)=v_C(t_0)+\frac1C\int_{t_0}^t i_C(u)\,du}
+\teste{i_L(t)=i_L(t_0)+\frac1L\int_{t_0}^t v_L(u)\,du}
+\tested{DC steady state: $C$ open ($i_C=0$); $L$ short ($v_L=0$). $v_C$ and $i_L$ need not be zero.}
+\rul{\textbf{KCL: node currents}}\teste{\sum i_{\rm leaving}=0,\qquad i_{a\to b}=\frac{v_a-v_b}{R}}
+\rul{\textbf{KVL: loop voltages}}\teste{\sum v_{\rm signed}=0}\likely{Opposing mesh currents give shared resistor drop $R(i_1-i_2)$ in mesh 1.}
+\begin{tabular}{@{}l@{\enspace}l@{\quad}l@{}}
+\textbf{Connection} & \textbf{Resistance} & \textbf{Capacitance}\\
+Series & \cellshade{e}{19mm}{$R_{\rm eq}=\sum R_k$} & \cellshade{e}{24mm}{$1/C_{\rm eq}=\sum 1/C_k$}\\
+Parallel & \cellshade{e}{19mm}{$1/R_{\rm eq}=\sum 1/R_k$} & \cellshade{l}{24mm}{$C_{\rm eq}=\sum C_k$}
+\end{tabular}\par\vspace{1pt}
+\likely{Uncoupled $L$ combines like $R$; $R_1\parallel R_2=R_1R_2/(R_1+R_2)$.}
+\pair{\textbf{Voltage divider}}{\textbf{Current divider}}\pairshade{e}{$\displaystyle v_k=v_{\rm in}\frac{R_k}{\sum R_m}$}{l}{$\displaystyle i_k=i_{\rm in}\frac{1/R_k}{\sum (1/R_m)}$}
+\likely{\textbf{Superposition:} add signed voltages or currents, not powers. Short other independent ideal voltage sources; open other independent ideal current sources. Keep dependent sources active.}
+\sect{RC and RL transients}
+\tested{At switching, $v_C(t_0^+)=v_C(t_0^-)$ and $i_L(t_0^+)=i_L(t_0^-)$ for finite excitation. $i_C,v_L$ can jump.}
+\tested{Use $x_0=x(t_0^+)$, $x_\infty$ from new DC circuit, and $\Rs$ looking into the element with independent sources zero. For constant forcing and stable response:}
+\teste{x=x_\infty+(x_0-x_\infty)e^{-(t-t_0)/\tau},\quad t\ge t_0}
+\pairshade{e}{RC: $\tau=\Rs C$}{e}{RL: $\tau=L/\Rs$}
+\teste{\Rs C\,v_C'+v_C=v_{\rm th}(t),\quad L i_L'+\Rs i_L=v_{\rm th}(t)}
+\likelye{t-t_0=-\tau\ln\!\left(\frac{x_\star-x_\infty}{x_0-x_\infty}\right)}
+\likely{Target $x_\star$ strictly between $x_0$ and $x_\infty$. One $\tau$ leaves $e^{-1}\approx36.8\%$ of the gap. At the next switch use the ending state as the new initial state.}
+\likely{Variable forcing: $x'+x/\tau=g(t)$.}
+\likelye{x(t)=x_0e^{-(t-t_0)/\tau}+\int_{t_0}^{t} e^{-(t-u)/\tau}g(u)\,du}
+\pairshade{l}{RC: $g=v_{\rm th}/\tau$}{l}{RL: $g=v_{\rm th}/L$}
+\likely{Unit step $u(t-t_0)$: 0 before $t_0$, 1 after $t_0$.}
+\sect{Diodes and rectifiers}
+\rul{Load line: $i_D=(\Vt-v_D)/\Rt$. Intersect diode curve; if using a line between data points, check the answer lies on the segment.}
+\eq{i_D=I_1+\frac{I_2-I_1}{V_2-V_1}(v_D-V_1)}
+\rul{Ideal ON: $v_D=0$, $i_D\ge0$; OFF: $i_D=0$, $v_D\le0$.}
+\rul{Fixed drop ON: $v_D=V_\gamma$; OFF: $i_D=0$, $v_D\le V_\gamma$.}
+\rul{Linear ON: $v_D=V_\gamma+r_di_D$, giving $i_D=(\Vt-V_\gamma)/(\Rt+r_d)\ge0$. At DC, $P_D=v_Di_D$.}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
+\textbf{Ideal} & \textbf{Average} & \textbf{RMS} & \textbf{Ripple}\\
+Half-wave & $V_{\rm pk}/\pi$ & $V_{\rm pk}/2$ & $f$\\
+Full-wave & $2V_{\rm pk}/\pi$ & $V_{\rm pk}/\sqrt2$ & $2f$
+\end{tabular}\par\vspace{1pt}
+\rul{Sine, resistive load, no smoothing: $P=V_{\rm rms}^2/R$.}
+\rul{Fixed-drop bridge: $v_o=\max(0,|v_s|-2V_\gamma)$. If $V_{\rm pk}>2V_\gamma$, onset at $\sin^{-1}(2V_\gamma/V_{\rm pk})$; peak output $V_{\rm pk}-2V_\gamma$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{\colwid}\vspace{0pt}\raggedright
+\sect{Phasors and impedance}
+\tested{$v,i$: instantaneous. $V,I$: RMS phasors. Cosine reference, $j^2=-1$.}
+\pairshade{e}{$\omega=2\pi f=2\pi/T$}{e}{$X_{\rm rms}=X_{\rm pk}/\sqrt2$}
+\likely{Peak-to-RMS shortcut applies only to a pure sinusoid.}
+\rul{\textbf{Average and RMS over one period}}\likelye{x_{\rm avg}=\frac1T\int_0^T x(t)\,dt,\quad x_{\rm rms}=\sqrt{\frac1T\int_0^T x^2(t)\,dt}}
+\tested{$X=|X|\angle\phi$ gives $x(t)=\sqrt2|X|\cos(\omega t+\phi)$. Sine to cosine: subtract $90^\circ$ from phase.}
+\tested{Rectangular $z=a+jb$, $z^*=a-jb$. Polar $z=re^{j\theta}$, $r=\sqrt{a^2+b^2}$, $\theta=\operatorname{atan2}(b,a)$ for $z\ne0$.}
+\tested{Products: multiply magnitudes, add phases. Quotients: divide magnitudes, subtract phases.}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\textbf{Element} & \textbf{Impedance $Z$} & \textbf{Admittance}\\
+Resistor & \cellshade{e}{24mm}{$R$} & \cellshade{l}{17mm}{$1/R$}\\
+Inductor & \cellshade{e}{24mm}{$j\omega L$} & \cellshade{l}{17mm}{$-j/(\omega L)$}\\
+Capacitor & \cellshade{e}{24mm}{$1/(j\omega C)=-j/(\omega C)$} & \cellshade{l}{17mm}{$j\omega C$}
+\end{tabular}\par\vspace{1pt}
+\pairshade{e}{$Z=V/I,\quad Y=1/Z$}{e}{$Z_{\rm series}=\sum Z_k$}
+\tested{$Y_{\rm parallel}=\sum Y_k$. At one frequency KCL and KVL hold. Current lags if $\angle Z>0$, leads if $\angle Z<0$.}
+\rul{\textbf{AC voltage and current dividers}}\likelye{V_k=V_{\rm total}\frac{Z_k}{\sum Z_m},\quad I_k=I_{\rm total}\frac{Y_k}{\sum Y_m}}
+\sect{First-order passive filters}
+\tested{$H=V_{\rm out}/V_{\rm in}=Z_{\rm out}/\sum Z$ for a series divider. $a=\omega\tau>0$; $\tau=RC$ or $L/R$.}
+\likelye{H_{\rm LP}=\frac1{1+ja},\quad H_{\rm HP}=\frac{ja}{1+ja}}
+\likelye{|H_{\rm LP}|=\frac1{\sqrt{1+a^2}},\quad |H_{\rm HP}|=\frac a{\sqrt{1+a^2}}}
+\likely{$\angle H_{\rm LP}=-\tan^{-1}a$; $\angle H_{\rm HP}=90^\circ-\tan^{-1}a$.}
+\likely{RC: LP across $C$, HP across $R$. RL: LP across $R$, HP across $L$.}
+\rul{\textbf{Cutoff and decibels}}\likely{$\omega_c=1/\tau$, $f_c=1/(2\pi\tau)$, $|H|=1/\sqrt2$.}
+\likely{Gain $20\log_{10}|H|$ dB; power ratio $10\log_{10}(P_2/P_1)$ dB. Half power: $-3.01$ dB.}
+\sect{Th\'evenin, Norton and DC matching}
+\pairshade{l}{$\Vt=V_{\rm oc}$}{n}{$I_{\rm N}=I_{\rm sc}$ (out of $+$)}
+\pairshade{n}{$\Rt=\Vt/I_{\rm N}$}{l}{$\Rt=V_{\rm test}/I_{\rm test}$}
+\likely{Use $V_{\rm th}/I_{\rm N}$ if defined. Test with independent sources zero and current entering $+$. For load points, $v_{\rm port}=\Vt-i_{\rm load}\Rt$.}
+\teste{I_L=\frac{\Vt}{\Rt+R_L},\quad V_L=I_LR_L,\quad P_L=I_L^2R_L}
+\teste{R_L=\Rt>0\quad\Rightarrow\quad P_{L,\max}=\frac{\Vt^2}{4\Rt}}
+\sect{AC power and matching}
+\tested{$S=VI^*=P+jQ$ (conjugate \textbf{current}); $\phi=\angle V-\angle I$.}
+\pairshade{e}{$P=|V||I|\cos\phi$ (W)}{e}{$Q=|V||I|\sin\phi$ (var)}
+\pairshade{e}{$|S|=\sqrt{P^2+Q^2}$ (VA)}{e}{$\mathrm{PF}=P/|S|=\cos\phi$}
+\tested{$Q>0$: inductive, lagging. $Q<0$: capacitive, leading.}
+\tested{$Z=R+jX$, $Y=G+jB$: $S=|I|^2Z=|V|^2Y^*$.}
+\pairshade{e}{$P=|I|^2R=|V|^2G$}{e}{$Q=|I|^2X=-|V|^2B$}
+\tested{$p(t)=P+|V||I|\cos(2\omega t+\theta_v+\theta_i)$.}
+\tested{Shunt capacitor: $Q_C=-\omega C|V|^2$. For a lagging target PF, $Q_{\rm tgt}=P\tan(\cos^{-1}\mathrm{PF}_{\rm tgt})$.}
+\likelye{C=\frac{Q_{\rm old}-Q_{\rm tgt}}{\omega |V|^2}\quad\text{(positive correction)}}
+\likely{$\Zt=\Rt+jX_{\rm th}$, $\Rt>0$, $Z_L=R_L+jX_L$:}
+\likelye{P_L=\frac{|\Vt|^2R_L}{(\Rt+R_L)^2+(X_{\rm th}+X_L)^2}}
+\tested{Complex load: $Z_L=\Zt^*$ gives $P_{L,\max}=|\Vt|^2/(4\Rt)$.}
+\likely{Resistive-only: $R_L=|\Zt|$.}
+\pairshade{l}{$X_L>0$: $L=X_L/\omega$}{l}{$X_L<0$: $C=-1/(\omega X_L)$}
+\end{minipage}\hfill
+\begin{minipage}[t]{\colwid}\vspace{0pt}\raggedright
+\sect{LC and series RLC}
+\teste{Lq''+Rq'+q/C=v_s,\quad i=q',\quad \omega_0=\frac1{\sqrt{LC}}}
+\tested{$f_0=\omega_0/(2\pi)$. Ideal LC with no source, initial $q_0,i_0$:}
+\teste{q(t)=q_0\cos(\omega_0t)+\frac{i_0}{\omega_0}\sin(\omega_0t)}
+\tested{$W=q^2/(2C)+Li^2/2$ is constant without drive or loss.}
+\likely{Ideal LC driven by $V_{\rm pk}\cos(\omega_0t)$ from zero state:}
+\likelye{q(t)=\frac{V_{\rm pk}}{2L\omega_0}t\sin(\omega_0t)}
+\likely{No finite steady-state phasor at exact lossless resonance.}
+\likely{Series RLC poles: $\alpha=R/(2L)$, $s=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$. If $\alpha<\omega_0$, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$.}
+\rul{\textbf{Series resonance (fixed RMS voltage)}}\teste{Z=R+j\left(\omega L-\frac1{\omega C}\right)}
+\pairshade{e}{$|I|=|V_s|/|Z|$}{e}{$Q_{\rm s}=\omega_0L/R=1/(\omega_0CR)$}
+\tested{At $\omega_0$: $Z=R$, $|I|_{\max}=|V_s|/R$, $|V_C|=|V_L|=Q_{\rm s}|V_s|$.}
+\tested{Half power: $|I|=|I|_{\max}/\sqrt2$ or $|\omega L-1/(\omega C)|=R$.}
+\likelye{\omega_{1,2}=\sqrt{\omega_0^2+\bigl(R/(2L)\bigr)^2}\mp R/(2L)}
+\pairshade{e}{$\Delta\omega=\omega_2-\omega_1=R/L$}{e}{$Q_{\rm s}=\omega_0/\Delta\omega$}
+\pairshade{l}{$\omega_0=\sqrt{\omega_1\omega_2}$}{e}{$\Delta f=\Delta\omega/(2\pi)$}
+\tested{$C=1/(L\omega_0^2)$. Use consistent units in frequency ratios.}
+\sect{Parallel RLC}
+\likelye{Y=\frac1{R_p}+j\left(\omega C-\frac1{\omega L}\right)}
+\likelye{Q_{\rm p}=\omega_0CR_p=\frac{R_p}{\omega_0 L}}
+\likely{At $\omega_0$: $Z=R_p$, $I_C=-I_L$, $|I_C|=|I_L|=Q_{\rm p}|I_s|$.}
+\likely{Fixed current drive: half power at $|Y|=\sqrt2/R_p$.}
+\likelye{\Delta\omega=\frac1{R_p C}=\frac{\omega_0}{Q_{\rm p}}}
+\likely{With fixed voltage across the tank, $R_p$ power is constant.}
+\sect{Coupled inductors and resonance}
+\rul{$M=k\sqrt{L_1L_2}$, $0\le k\le1$. Currents into dots, voltages positive at dots:}
+\eq{v_1=L_1 i_1'+M i_2',\quad v_2=M i_1'+L_2 i_2'}
+\rul{Reverse both references on one port: flip both $M$ signs. Series $L_{\rm eq}=L_1+L_2\pm2M$ ($+$ aiding, $-$ opposing).}
+\rul{Coupled loops, passive secondary, self-impedances $Z_1,Z_2$:}
+\eq{V_1=Z_1 I_1+j\omega M I_2,\quad 0=j\omega M I_1+Z_2 I_2}
+\eq{I_2=-\frac{j\omega M}{Z_2}I_1,\quad Z_{\rm in}=Z_1+\frac{(\omega M)^2}{Z_2}}
+\rul{Secondary series resonance: $Z_2=R_2$ (positive reflected resistance). Identical lossless loops, $M<L$:}
+\eq{\omega_+=\frac1{\sqrt{(L+M)C}},\quad\omega_-=\frac1{\sqrt{(L-M)C}}}
+\rul{$\omega_+$ is the in-phase mode; $\omega_-$ is the opposite-phase mode.}
+\sect{Balanced three-phase circuits}
+\tested{ABC: $V_{BN}=V_{AN}e^{-j2\pi/3}$, $V_{CN}=V_{AN}e^{j2\pi/3}$.}
+\pairshade{e}{$V_{AB}=V_{AN}-V_{BN}$}{l}{$I_A=I_{AB}-I_{CA}$ ($\Delta$)}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\textbf{Load} & \textbf{Line voltage} & \textbf{Line current}\\
+Star (Y) & \cellshade{e}{24mm}{$|V_\ell|=\sqrt3|V_{\rm ph}|$} & \cellshade{e}{18mm}{$|I_\ell|=|I_{\rm ph}|$}\\
+Delta ($\Delta$) & \cellshade{l}{24mm}{$|V_\ell|=|V_{\rm ph}|$} & \cellshade{l}{18mm}{$|I_\ell|=\sqrt3|I_{\rm ph}|$}
+\end{tabular}\par\vspace{1pt}
+\tested{ABC star: $V_{AB}$ leads $V_{AN}$ by $30^\circ$; balanced $I_N=0$.}
+\likely{ABC delta: $I_A$ lags $I_{AB}$ by $30^\circ$. ACB reverses the offsets.}
+\teste{S_{\rm total}=3V_{\rm ph} I_{\rm ph}^*}
+\tested{$P=\sqrt3|V_\ell||I_\ell|\cos\phi$; $Q=\sqrt3|V_\ell||I_\ell|\sin\phi$.}
+\likely{$\phi$ is the load PF angle, not $\angle V_{AB}-\angle I_A$.}
+\tested{Feeder loss: $3|I_\ell|^2R_{\rm line}$, with $R_{\rm line}$ per line.}
+\tested{Capacitor bank: $Q_{\rm bank}=-3\omega C_{\rm ph}|V_{\rm ph}|^2$, with $|V_{\rm ph}|$ the voltage across each capacitor.}
+\end{minipage}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south east,inner sep=0pt,xshift=-5mm,yshift=5mm] at (current page.south east) {%
+  \begin{minipage}{64mm}\raggedright
+    \textbf{Revision key}\par\vspace{1pt}
+    {\setlength{\tabcolsep}{0pt}\begin{tabular}{@{}l@{\enspace}l@{}}
+    \keychip{e} & Tested in a legacy ELEC1200 paper\\
+    \keychip{l} & Similar to previously examined material
+    \end{tabular}}\par
+    \vspace{1pt}\textit{2019/20, 2021/22, 2022/23; not ELEC1311.}
+  \end{minipage}};
+\end{tikzpicture}
+\end{document}

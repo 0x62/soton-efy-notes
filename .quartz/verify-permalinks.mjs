@@ -34,6 +34,30 @@ assert.equal(routes['Year-1/Daily-Brief/2026-11-26'], 'y1/daily-brief/2026-11-26
 const expectedPractice = {'elec1310': [null, 69], 'elec1311': ['C', 28],
   'elec1312': ['P', 24], 'elec1313': ['D', 29]};
 const revision = await readFile(resolve(out, 'y1/revision.html'), 'utf8');
+const resourcePath = 'y1/revision/resources';
+assert.equal(routes['Year-1/Revision/Resources'], resourcePath);
+assert(revision.includes('href="./revision/resources"'), 'Missing link from Revision overview to Resources');
+const resources = await readFile(resolve(out, resourcePath + '.html'), 'utf8');
+assert(resources.includes('<h2 id="formula-sheets"') && resources.includes('<h2 id="anki-decks"'),
+  'Resources must distinguish formula sheets and Anki decks');
+const expectedDownloads = [
+  ...['Maths-Formula-Book-A4', 'Circuits-Formula-Book-A4', 'Programming-Revision-A4', 'Digital-Systems-Revision-A4']
+    .map(stem => stem + '.pdf'),
+  'Revision-Sheet-LaTeX.zip',
+  ...['Maths-Core', 'Circuits-Core', 'Maths-Formula-Sheet', 'Circuits-Formula-Sheet'].map(stem => stem + '.apkg'),
+].sort();
+const downloads = [...resources.matchAll(/href="([^"]*\/Attachments\/Revision-Resources\/([^"]+))"/g)];
+assert.deepEqual(downloads.map(link => link[2]).sort(), expectedDownloads,
+  'Resources should offer four PDFs, one editable source ZIP, and four Anki packages');
+for (const [, href, filename] of downloads) {
+  const asset = new URL(href, new URL(resourcePath, base));
+  assert.equal(asset.pathname, '/Attachments/Revision-Resources/' + filename, 'Incorrect resource link: ' + filename);
+  const bytes = await readFile(resolve(out, asset.pathname.slice(1)));
+  if (filename.endsWith('.pdf')) assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+  if (filename.endsWith('.apkg') || filename.endsWith('.zip')) assert.equal(bytes.subarray(0, 4).toString('hex'), '504b0304');
+}
+console.log('Verified all nine revision downloads and their canonical resource links');
+
 for (const [code, [prefix, count]] of Object.entries(expectedPractice)) {
   const target = `y1/revision/${code}/practice-questions`;
   assert(revision.includes(`href="./revision/${code}/practice-questions"`), `Missing revision link: ${code}`);

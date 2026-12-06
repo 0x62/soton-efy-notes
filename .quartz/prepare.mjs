@@ -26,12 +26,18 @@ const allowed = new Set([
   ".webp",
   ".pdf",
 ]);
+// Source and deck downloads are public only in the dedicated resources folder.
+const publicRevisionDownload = (path) =>
+  path.startsWith("Attachments/Revision-Resources/") &&
+  (/^Attachments\/Revision-Resources\/[^/]+\.apkg$/i.test(path) ||
+   path === "Attachments/Revision-Resources/Revision-Sheet-LaTeX.zip");
+
 const files = tracked.filter(
   (path) =>
     !path.startsWith(".") &&
     !/^(Private|Coursework)\//.test(path) &&
     !/(^|\/)Template\.md$/.test(path) &&
-    allowed.has(extname(path).toLowerCase()),
+    (allowed.has(extname(path).toLowerCase()) || publicRevisionDownload(path)),
 );
 
 function withBriefPermalink(path, text) {
