@@ -5,7 +5,7 @@ permalink: y1/revision/resources
 
 ## Past Papers
 
-- [Download the past papers (ZIP)](../../Attachments/Revision-Resources/past-papers.zip): 12 papers for Maths, Circuits and Digital Systems, including predecessor modules.
+- [Download the past papers and worked mark schemes (ZIP)](../../Attachments/Revision-Resources/past-papers.zip): 12 papers for Maths, Circuits and Digital Systems, including predecessor modules. Each paper has a matching answer PDF with worked solutions and suggested marks. The schemes are unofficial.
 
 ## Formula Sheets
 
