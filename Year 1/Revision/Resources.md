@@ -3,6 +3,10 @@ title: "Resources"
 permalink: y1/revision/resources
 ---
 
+## Past Papers
+
+- [Download the past papers (ZIP)](../../Attachments/Revision-Resources/past-papers.zip): 12 papers for Maths, Circuits and Digital Systems, including predecessor modules.
+
 ## Formula Sheets
 
 - **Maths · ELEC1310:** [Formula sheet (PDF)](../../Attachments/Revision-Resources/Maths-Formula-Book-A4.pdf)
