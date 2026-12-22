@@ -26,11 +26,12 @@ const allowed = new Set([
   ".webp",
   ".pdf",
 ]);
-// Source and deck downloads are public only in the dedicated resources folder.
+// Revision downloads are public only in the dedicated resources folder.
 const publicRevisionDownload = (path) =>
   path.startsWith("Attachments/Revision-Resources/") &&
   (/^Attachments\/Revision-Resources\/[^/]+\.apkg$/i.test(path) ||
-   path === "Attachments/Revision-Resources/Revision-Sheet-LaTeX.zip");
+   path === "Attachments/Revision-Resources/Revision-Sheet-LaTeX.zip" ||
+   path === "Attachments/Revision-Resources/past-papers.zip");
 
 const files = tracked.filter(
   (path) =>

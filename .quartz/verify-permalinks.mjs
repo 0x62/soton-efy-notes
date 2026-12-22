@@ -44,11 +44,12 @@ const expectedDownloads = [
   ...['Maths-Formula-Book-A4', 'Circuits-Formula-Book-A4', 'Programming-Revision-A4', 'Digital-Systems-Revision-A4']
     .map(stem => stem + '.pdf'),
   'Revision-Sheet-LaTeX.zip',
+  'past-papers.zip',
   ...['Maths-Core', 'Circuits-Core', 'Maths-Formula-Sheet', 'Circuits-Formula-Sheet'].map(stem => stem + '.apkg'),
 ].sort();
 const downloads = [...resources.matchAll(/href="([^"]*\/Attachments\/Revision-Resources\/([^"]+))"/g)];
 assert.deepEqual(downloads.map(link => link[2]).sort(), expectedDownloads,
-  'Resources should offer four PDFs, one editable source ZIP, and four Anki packages');
+  'Resources should offer four PDFs, two ZIPs, and four Anki packages');
 for (const [, href, filename] of downloads) {
   const asset = new URL(href, new URL(resourcePath, base));
   assert.equal(asset.pathname, '/Attachments/Revision-Resources/' + filename, 'Incorrect resource link: ' + filename);
@@ -56,7 +57,7 @@ for (const [, href, filename] of downloads) {
   if (filename.endsWith('.pdf')) assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
   if (filename.endsWith('.apkg') || filename.endsWith('.zip')) assert.equal(bytes.subarray(0, 4).toString('hex'), '504b0304');
 }
-console.log('Verified all nine revision downloads and their canonical resource links');
+console.log('Verified all ten revision downloads and their canonical resource links');
 
 for (const [code, [prefix, count]] of Object.entries(expectedPractice)) {
   const target = `y1/revision/${code}/practice-questions`;
